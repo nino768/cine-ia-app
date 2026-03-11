@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ENCUADRE COMPOSITOR — LABORATORIO PENSAMIENTO AUDIOVISUAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:  #000000;
+      --white:  #F2F0EB;
+      --red:    #FF1A1A;
+      --yellow: #F5C400;
+      --grey:   #1A1A1A;
+      --dark-grey: #2A2A2A;
+      --border: 2px solid #F2F0EB;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--black);
+      color: var(--white);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    .text-mono {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      line-height: 1.6;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .text-red { color: var(--red); }
+    .text-yellow { color: var(--yellow); }
+
+    /* HEADER */
+    .header {
+      border-bottom: var(--border);
+      padding: 12px 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      height: 52px;
+    }
+    .header-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(18px, 2.5vw, 28px);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .header-back {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: var(--white);
+      color: var(--black);
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .header-back:hover {
+      background: var(--red);
+      color: var(--white);
+    }
+    .header-badge {
+      background: var(--red);
+      color: var(--black);
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* MAIN LAYOUT */
+    .app-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      height: calc(100vh - 52px);
+    }
+    @media (max-width: 900px) {
+      .app-layout { grid-template-columns: 1fr; }
+      .sidebar { border-right: none !important; border-bottom: var(--border); max-height: 300px; }
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      border-right: var(--border);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+    }
+    .sidebar-section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--yellow);
+      border-bottom: 2px solid var(--yellow);
+      padding-bottom: 6px;
+      margin-bottom: 4px;
+    }
+
+    /* RULE BUTTONS */
+    .rule-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      background: transparent;
+      border: var(--border);
+      color: var(--white);
+      padding: 10px 12px;
+      cursor: pointer;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      text-align: left;
+      transition: all 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .rule-btn:hover { background: var(--dark-grey); border-color: var(--yellow); }
+    .rule-btn.active { background: var(--red); color: var(--black); border-color: var(--red); font-weight: 700; }
+    .rule-btn .rule-icon { width: 24px; height: 24px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .rule-btn .rule-icon svg { width: 100%; height: 100%; }
+
+    /* CONTROLS */
+    .control-group { display: flex; flex-direction: column; gap: 6px; }
+    .control-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #999;
+    }
+    .control-row { display: flex; gap: 6px; align-items: center; }
+    .control-btn {
+      background: var(--grey);
+      border: 1px solid #333;
+      color: var(--white);
+      width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      transition: all 0.15s;
+    }
+    .control-btn:hover { background: var(--dark-grey); border-color: var(--yellow); }
+    .control-btn:active { background: var(--yellow); color: var(--black); }
+    .control-value {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--yellow);
+      min-width: 50px;
+      text-align: center;
+    }
+    .slider-input {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 3px;
+      background: #333;
+      outline: none;
+    }
+    .slider-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px; height: 12px;
+      background: var(--red);
+      cursor: pointer;
+      border: none;
+    }
+    .slider-input::-moz-range-thumb {
+      width: 12px; height: 12px;
+      background: var(--red);
+      cursor: pointer;
+      border: none;
+      border-radius: 0;
+    }
+
+    /* ACTION BUTTONS */
+    .btn-export {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: var(--yellow);
+      border: none;
+      color: var(--black);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-export:hover { background: var(--white); }
+    .btn-export:active { background: var(--red); color: var(--white); }
+    .btn-export:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    .btn-reset {
+      width: 100%;
+      background: transparent;
+      border: 1px solid #444;
+      color: #999;
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-reset:hover { border-color: var(--red); color: var(--red); }
+
+
+    /* CANVAS AREA */
+    .canvas-area {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+    .canvas-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+      border-bottom: 1px solid #222;
+      background: var(--grey);
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 36px;
+    }
+    .canvas-info {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .canvas-info span { color: var(--yellow); }
+    .aspect-btns { display: flex; gap: 3px; }
+    .aspect-btn {
+      background: transparent;
+      border: 1px solid #333;
+      color: #666;
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      padding: 3px 7px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.15s;
+    }
+    .aspect-btn:hover { border-color: var(--yellow); color: var(--yellow); }
+    .aspect-btn.active { background: var(--yellow); color: var(--black); border-color: var(--yellow); font-weight: 700; }
+
+    .frame-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #080808;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .frame {
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      background: #000;
+    }
+    .frame.dragging { cursor: grabbing; }
+    .frame img {
+      position: absolute;
+      top: 0; left: 0;
+      transform-origin: 0 0;
+      pointer-events: none;
+      max-width: none;
+    }
+
+    .guide-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .guide-overlay svg { width: 100%; height: 100%; }
+
+    .guide-label {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(255, 26, 26, 0.85);
+      color: var(--white);
+      font-family: 'Space Mono', monospace;
+      font-size: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 3px 7px;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .drop-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+    }
+    .drop-zone.hidden { display: none; }
+    .drop-zone-border {
+      position: absolute;
+      inset: 25px;
+      border: 3px dashed #333;
+      pointer-events: none;
+      transition: border-color 0.3s;
+    }
+    .drop-zone.dragover .drop-zone-border { border-color: var(--red); }
+    .drop-icon { width: 60px; height: 60px; opacity: 0.25; }
+    .drop-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      color: #444;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+    .drop-subtext {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      color: #333;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .btn-upload {
+      background: var(--red);
+      border: none;
+      color: var(--white);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 10px 25px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-upload:hover { background: var(--yellow); color: var(--black); }
+
+    .footer-bar {
+      border-top: 1px solid #222;
+      padding: 6px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--grey);
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 28px;
+    }
+    .footer-bar .text-mono { color: #555; font-size: 8px; }
+    .footer-bar .text-mono span { color: var(--yellow); }
+
+    .color-toggle { display: flex; gap: 4px; }
+    .color-dot {
+      width: 16px; height: 16px;
+      border: 1px solid #444;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .color-dot:hover { border-color: var(--white); transform: scale(1.15); }
+    .color-dot.active { border: 2px solid var(--white); }
+
+    #fileInput { display: none; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: #333; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--red); }
+
+    /* =========================================
+       ASSISTANT PANEL
+    ========================================= */
+    .btn-assistant {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: transparent;
+      border: 2px solid var(--red);
+      color: var(--red);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-assistant::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+      z-index: 0;
+    }
+    .btn-assistant:hover::before { transform: scaleX(1); }
+    .btn-assistant:hover { color: var(--black); }
+    .btn-assistant span, .btn-assistant svg { position: relative; z-index: 1; }
+    .btn-assistant:disabled { opacity: 0.3; cursor: not-allowed; }
+    .btn-assistant:disabled::before { display: none; }
+    .btn-assistant.analyzing {
+      animation: pulse-border 1.2s infinite;
+    }
+    @keyframes pulse-border {
+      0%, 100% { border-color: var(--red); }
+      50% { border-color: var(--yellow); }
+    }
+
+    /* Panel overlay */
+    .assistant-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 380px;
+      max-width: 100%;
+      height: 100%;
+      background: var(--black);
+      border-left: var(--border);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .assistant-panel.open { transform: translateX(0); }
+
+    .assistant-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: var(--border);
+      background: var(--grey);
+    }
+    .assistant-header-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--red);
+    }
+    .assistant-close {
+      background: transparent;
+      border: 1px solid #444;
+      color: #999;
+      width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.15s;
+    }
+    .assistant-close:hover { border-color: var(--red); color: var(--red); }
+
+    .assistant-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Score meter */
+    .score-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #222;
+    }
+    .score-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #666;
+    }
+    .score-bar-track {
+      width: 100%;
+      height: 6px;
+      background: #222;
+      position: relative;
+      overflow: hidden;
+    }
+    .score-bar-fill {
+      height: 100%;
+      background: var(--red);
+      transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1), background 0.4s;
+      width: 0%;
+    }
+    /* Analysis cards */
+    .analysis-card {
+      background: var(--grey);
+      border-left: 3px solid var(--red);
+      padding: 12px 14px;
+    }
+    .analysis-card.tip { border-left-color: var(--yellow); }
+    .analysis-card.good { border-left-color: #00FF88; }
+    .analysis-card-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .analysis-card-title .card-icon {
+      font-size: 14px;
+      width: 20px;
+      text-align: center;
+    }
+    .analysis-card p {
+      font-size: 12px;
+      line-height: 1.6;
+      color: #bbb;
+      font-weight: 300;
+    }
+
+    /* Heatmap mini preview */
+    .heatmap-container {
+      padding-bottom: 14px;
+      border-bottom: 1px solid #222;
+    }
+    .heatmap-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+    .heatmap-canvas {
+      width: 100%;
+      aspect-ratio: 16/10;
+      background: #111;
+      border: 1px solid #333;
+      image-rendering: pixelated;
+    }
+
+    /* Suggestion list */
+    .suggestion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .suggestion-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #ccc;
+      font-weight: 300;
+    }
+    .suggestion-bullet {
+      width: 6px; height: 6px;
+      min-width: 6px;
+      background: var(--yellow);
+      margin-top: 5px;
+    }
+
+    /* Loading state */
+    .assistant-loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 40px 20px;
+    }
+    .loading-spinner {
+      width: 32px; height: 32px;
+      border: 3px solid #333;
+      border-top-color: var(--red);
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-text {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #666;
+    }
+
+    /* Empty state */
+    .assistant-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .assistant-empty svg { opacity: 0.15; }
+    .assistant-empty p {
+      font-size: 12px;
+      color: #555;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div style="display:flex; align-items:center; gap:12px;">
+    <a href="composicion_visual.html" class="header-back" title="Volver al inicio">&#10094;</a>
+    <div class="header-badge">SESION 06</div>
+    <div class="header-title">Encuadre <span class="text-red">Compositor</span></div>
+  </div>
+  <span class="text-mono" style="color:#555;">Laboratorio Pensamiento Audiovisual</span>
+</header>
+
+<div class="app-layout">
+  <aside class="sidebar">
+    <div>
+      <div class="sidebar-section-title">Regla de composicion</div>
+      <div style="display:flex; flex-direction:column; gap:5px; margin-top:8px;">
+        <button class="rule-btn active" data-rule="thirds">
+          <span class="rule-icon"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="26" height="26"/><line x1="9.66" y1="1" x2="9.66" y2="27"/><line x1="18.33" y1="1" x2="18.33" y2="27"/><line x1="1" y1="9.66" x2="27" y2="9.66"/><line x1="1" y1="18.33" x2="27" y2="18.33"/></svg></span>
+          Regla de Tercios
+        </button>
+        <button class="rule-btn" data-rule="golden">
+          <span class="rule-icon"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="26" height="26"/><line x1="11" y1="1" x2="11" y2="27"/><line x1="17" y1="1" x2="17" y2="27"/><line x1="1" y1="11" x2="27" y2="11"/><line x1="1" y1="17" x2="27" y2="17"/><circle cx="14" cy="14" r="6" stroke-dasharray="3 2"/></svg></span>
+          Proporcion Aurea
+        </button>
+        <button class="rule-btn" data-rule="symmetry">
+          <span class="rule-icon"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="26" height="26"/><line x1="14" y1="1" x2="14" y2="27" stroke-dasharray="4 2"/><line x1="1" y1="14" x2="27" y2="14" stroke-dasharray="4 2"/></svg></span>
+          Simetria
+        </button>
+        <button class="rule-btn" data-rule="diagonals">
+          <span class="rule-icon"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="26" height="26"/><line x1="1" y1="1" x2="27" y2="27"/><line x1="27" y1="1" x2="1" y2="27"/></svg></span>
+          Diagonales
+        </button>
+      </div>
+    </div>
+
+    <div style="border-top: 1px solid #333; padding-top:12px;">
+      <div class="sidebar-section-title">Controles</div>
+      <div style="display:flex; flex-direction:column; gap:12px; margin-top:8px;">
+        <div class="control-group">
+          <div class="control-label">Zoom</div>
+          <div class="control-row">
+            <button class="control-btn" id="zoomOut">-</button>
+            <input type="range" class="slider-input" id="zoomSlider" min="100" max="400" value="100">
+            <button class="control-btn" id="zoomIn">+</button>
+          </div>
+          <div class="control-value" id="zoomValue">100%</div>
+        </div>
+        <div class="control-group">
+          <div class="control-label">Rotacion</div>
+          <div class="control-row">
+            <button class="control-btn" id="rotLeft">&#8634;</button>
+            <input type="range" class="slider-input" id="rotSlider" min="-180" max="180" value="0">
+            <button class="control-btn" id="rotRight">&#8635;</button>
+          </div>
+          <div class="control-value" id="rotValue">0°</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="border-top: 1px solid #333; padding-top:12px;">
+      <div class="sidebar-section-title">Apariencia guias</div>
+      <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
+        <div class="control-label">Color</div>
+        <div class="color-toggle">
+          <div class="color-dot active" data-color="#FF1A1A" style="background:#FF1A1A;"></div>
+          <div class="color-dot" data-color="#F5C400" style="background:#F5C400;"></div>
+          <div class="color-dot" data-color="#F2F0EB" style="background:#F2F0EB;"></div>
+          <div class="color-dot" data-color="#00FF88" style="background:#00FF88;"></div>
+          <div class="color-dot" data-color="#00AAFF" style="background:#00AAFF;"></div>
+        </div>
+        <div class="control-label">Opacidad</div>
+        <input type="range" class="slider-input" id="opacitySlider" min="10" max="100" value="70">
+        <div class="control-value" id="opacityValue">70%</div>
+      </div>
+    </div>
+
+    <div style="flex:1;"></div>
+
+    <div style="display:flex; flex-direction:column; gap:6px;">
+      <!-- ASSISTANT BUTTON -->
+      <button class="btn-assistant" id="btnAssistant" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 16v-4"/>
+          <path d="M12 8h.01"/>
+        </svg>
+        <span>Consultar Asistente</span>
+      </button>
+      <button class="btn-export" id="btnExport" disabled>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Exportar Final
+      </button>
+      <button class="btn-reset" id="btnReset">Restablecer posicion</button>
+    </div>
+  </aside>
+
+  <main class="canvas-area">
+    <div class="canvas-toolbar">
+      <div class="canvas-info" id="imgInfo">Sin imagen cargada</div>
+      <div class="aspect-btns">
+        <button class="aspect-btn" data-aspect="16:9">16:9</button>
+        <button class="aspect-btn" data-aspect="4:3">4:3</button>
+        <button class="aspect-btn active" data-aspect="free">Original</button>
+        <button class="aspect-btn" data-aspect="1:1">1:1</button>
+        <button class="aspect-btn" data-aspect="9:16">9:16</button>
+      </div>
+    </div>
+
+    <div class="frame-container" id="frameContainer">
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-zone-border"></div>
+        <svg class="drop-icon" viewBox="0 0 80 80" fill="none" stroke="#444" stroke-width="2"><rect x="5" y="10" width="70" height="55" rx="3"/><circle cx="25" cy="32" r="7"/><polyline points="5,55 25,38 45,52 55,42 75,58"/></svg>
+        <div class="drop-text">Arrastra tu imagen aqui</div>
+        <div class="drop-subtext">O haz clic en el boton</div>
+        <button class="btn-upload" id="btnUpload">Subir Imagen</button>
+      </div>
+
+      <div class="frame" id="frame" style="display:none;">
+        <img id="imgElement" draggable="false">
+        <div class="guide-overlay" id="guideOverlay"></div>
+        <div class="guide-label" id="guideLabel">REGLA DE TERCIOS</div>
+      </div>
+
+      <!-- ASSISTANT PANEL -->
+      <div class="assistant-panel" id="assistantPanel">
+        <div class="assistant-header">
+          <div class="assistant-header-title">Asistente de Composicion</div>
+          <button class="assistant-close" id="assistantClose">&times;</button>
+        </div>
+        <div class="assistant-body" id="assistantBody">
+          <div class="assistant-empty">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <p>Pulsa "Consultar Asistente" para analizar la composicion actual de tu imagen.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <span class="text-mono">Pos: <span id="posInfo">0, 0</span></span>
+      <span class="text-mono">Zoom: <span id="zoomInfo">100%</span> &middot; Rot: <span id="rotInfo">0°</span></span>
+      <span class="text-mono">Regla: <span id="ruleInfo">Tercios</span></span>
+    </div>
+  </main>
+</div>
+
+<input type="file" id="fileInput" accept="image/*">
+<canvas id="exportCanvas" style="display:none;"></canvas>
+<canvas id="analysisCanvas" style="display:none;"></canvas>
+
+<script>
+(function() {
+  const state = {
+    img: null, imgW: 0, imgH: 0,
+    panX: 0, panY: 0,
+    zoom: 100, rotation: 0,
+    rule: 'thirds',
+    guideColor: '#FF1A1A', guideOpacity: 0.7,
+    aspect: 'free',
+    dragging: false,
+    dragStart: { x: 0, y: 0 }, panStart: { x: 0, y: 0 },
+    pinchDist: 0, pinchZoom: 100,
+    frameW: 0, frameH: 0, baseScale: 1
+  };
+
+  const $ = id => document.getElementById(id);
+  const dropZone = $('dropZone');
+  const frameContainer = $('frameContainer');
+  const frame = $('frame');
+  const imgEl = $('imgElement');
+  const guideOverlay = $('guideOverlay');
+  const guideLabel = $('guideLabel');
+  const fileInput = $('fileInput');
+  const zoomSlider = $('zoomSlider');
+  const rotSlider = $('rotSlider');
+  const opacitySlider = $('opacitySlider');
+  const assistantPanel = $('assistantPanel');
+  const assistantBody = $('assistantBody');
+
+  // ===== FILE LOADING =====
+  $('btnUpload').addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', e => { if (e.target.files[0]) loadImage(e.target.files[0]); });
+  frameContainer.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+  frameContainer.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+  frameContainer.addEventListener('drop', e => {
+    e.preventDefault(); dropZone.classList.remove('dragover');
+    if (e.dataTransfer.files[0]) loadImage(e.dataTransfer.files[0]);
+  });
+
+  function loadImage(file) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        state.img = img; state.imgW = img.naturalWidth; state.imgH = img.naturalHeight;
+        dropZone.classList.add('hidden');
+        frame.style.display = 'block';
+        imgEl.src = img.src;
+        $('imgInfo').innerHTML = `${file.name} &mdash; <span>${state.imgW}&times;${state.imgH}px</span>`;
+        $('btnExport').disabled = false;
+        $('btnAssistant').disabled = false;
+        layoutFrame(); resetTransform();
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // ===== FRAME LAYOUT =====
+  function layoutFrame() {
+    if (!state.img) return;
+    const rect = frameContainer.getBoundingClientRect();
+    let frameW, frameH;
+    if (state.aspect === 'free') {
+      const r = state.imgW / state.imgH;
+      if (rect.width / rect.height > r) { frameH = rect.height; frameW = frameH * r; }
+      else { frameW = rect.width; frameH = frameW / r; }
+    } else {
+      const p = state.aspect.split(':').map(Number);
+      const r = p[0] / p[1];
+      if (rect.width / rect.height > r) { frameH = rect.height; frameW = frameH * r; }
+      else { frameW = rect.width; frameH = frameW / r; }
+    }
+    state.frameW = Math.round(frameW); state.frameH = Math.round(frameH);
+    frame.style.width = state.frameW + 'px'; frame.style.height = state.frameH + 'px';
+    // Free: contain fit (full image visible). Crop modes: cover fit (image fills frame, user pans to crop)
+    if (state.aspect === 'free') {
+      state.baseScale = Math.min(state.frameW / state.imgW, state.frameH / state.imgH);
+    } else {
+      state.baseScale = Math.max(state.frameW / state.imgW, state.frameH / state.imgH);
+    }
+    imgEl.style.width = state.imgW + 'px'; imgEl.style.height = state.imgH + 'px';
+    drawGuide(); applyTransform();
+  }
+
+  // ===== TRANSFORM =====
+  function clampPan() {
+    if (state.aspect === 'free') return;
+    const s = state.baseScale * (state.zoom / 100);
+    const sw = state.imgW * s, sh = state.imgH * s;
+    // How far the image can move before revealing black space
+    const maxPanX = Math.max(0, (sw - state.frameW) / 2);
+    const maxPanY = Math.max(0, (sh - state.frameH) / 2);
+    state.panX = Math.max(-maxPanX, Math.min(maxPanX, state.panX));
+    state.panY = Math.max(-maxPanY, Math.min(maxPanY, state.panY));
+  }
+
+  let reanalysisTimer = null;
+  function scheduleReanalysis() {
+    if (!assistantPanel.classList.contains('open')) return;
+    if (reanalysisTimer) clearTimeout(reanalysisTimer);
+    reanalysisTimer = setTimeout(runAnalysis, 500);
+  }
+
+  function applyTransform() {
+    if (!state.img) return;
+    clampPan();
+    const s = state.baseScale * (state.zoom / 100);
+    const sw = state.imgW * s, sh = state.imgH * s;
+    const tx = (state.frameW - sw) / 2 + state.panX;
+    const ty = (state.frameH - sh) / 2 + state.panY;
+    imgEl.style.transform = `translate(${tx}px, ${ty}px) scale(${s}) rotate(${state.rotation}deg)`;
+    imgEl.style.transformOrigin = '0 0';
+    $('zoomValue').textContent = state.zoom + '%';
+    $('rotValue').textContent = state.rotation + '°';
+    zoomSlider.value = state.zoom; rotSlider.value = state.rotation;
+    $('zoomInfo').textContent = state.zoom + '%';
+    $('rotInfo').textContent = state.rotation + '°';
+    $('posInfo').textContent = `${Math.round(state.panX)}, ${Math.round(state.panY)}`;
+    scheduleReanalysis();
+  }
+
+  function resetTransform() { state.panX = 0; state.panY = 0; state.zoom = 100; state.rotation = 0; applyTransform(); }
+
+  // ===== DRAG =====
+  frame.addEventListener('mousedown', e => {
+    e.preventDefault(); state.dragging = true;
+    state.dragStart = { x: e.clientX, y: e.clientY };
+    state.panStart = { x: state.panX, y: state.panY };
+    frame.classList.add('dragging');
+  });
+  window.addEventListener('mousemove', e => {
+    if (!state.dragging) return;
+    state.panX = state.panStart.x + (e.clientX - state.dragStart.x);
+    state.panY = state.panStart.y + (e.clientY - state.dragStart.y);
+    applyTransform();
+  });
+  window.addEventListener('mouseup', () => { state.dragging = false; frame.classList.remove('dragging'); });
+
+  frame.addEventListener('touchstart', e => {
+    if (e.touches.length === 1) {
+      state.dragging = true;
+      state.dragStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      state.panStart = { x: state.panX, y: state.panY };
+    } else if (e.touches.length === 2) {
+      state.pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      state.pinchZoom = state.zoom;
+    }
+  }, { passive: true });
+  frame.addEventListener('touchmove', e => {
+    e.preventDefault();
+    if (e.touches.length === 1 && state.dragging) {
+      state.panX = state.panStart.x + (e.touches[0].clientX - state.dragStart.x);
+      state.panY = state.panStart.y + (e.touches[0].clientY - state.dragStart.y);
+      applyTransform();
+    } else if (e.touches.length === 2) {
+      const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      state.zoom = Math.round(Math.max(100, Math.min(400, state.pinchZoom * (d / state.pinchDist))));
+      applyTransform();
+    }
+  }, { passive: false });
+  frame.addEventListener('touchend', () => { state.dragging = false; });
+
+  frame.addEventListener('wheel', e => {
+    e.preventDefault();
+    state.zoom = Math.max(100, Math.min(400, state.zoom + (e.deltaY > 0 ? -5 : 5)));
+    applyTransform();
+  }, { passive: false });
+
+  $('zoomIn').addEventListener('click', () => { state.zoom = Math.min(400, state.zoom + 10); applyTransform(); });
+  $('zoomOut').addEventListener('click', () => { state.zoom = Math.max(100, state.zoom - 10); applyTransform(); });
+  zoomSlider.addEventListener('input', () => { state.zoom = parseInt(zoomSlider.value); applyTransform(); });
+  $('rotLeft').addEventListener('click', () => { state.rotation = Math.max(-180, state.rotation - 5); applyTransform(); });
+  $('rotRight').addEventListener('click', () => { state.rotation = Math.min(180, state.rotation + 5); applyTransform(); });
+  rotSlider.addEventListener('input', () => { state.rotation = parseInt(rotSlider.value); applyTransform(); });
+  $('btnReset').addEventListener('click', resetTransform);
+
+  // ===== ASPECT RATIO =====
+  document.querySelectorAll('.aspect-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.aspect-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); state.aspect = btn.dataset.aspect;
+      if (state.img) { layoutFrame(); resetTransform(); }
+    });
+  });
+
+  // ===== COMPOSITION RULES =====
+  const ruleNames = { thirds: 'Regla de Tercios', golden: 'Proporcion Aurea', symmetry: 'Simetria', diagonals: 'Diagonales' };
+  document.querySelectorAll('.rule-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.rule-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); state.rule = btn.dataset.rule;
+      guideLabel.textContent = ruleNames[state.rule].toUpperCase();
+      $('ruleInfo').textContent = ruleNames[state.rule].split(' ').pop();
+      drawGuide();
+    });
+  });
+
+  document.querySelectorAll('.color-dot').forEach(dot => {
+    dot.addEventListener('click', () => {
+      document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+      dot.classList.add('active'); state.guideColor = dot.dataset.color; drawGuide();
+    });
+  });
+  opacitySlider.addEventListener('input', () => {
+    state.guideOpacity = parseInt(opacitySlider.value) / 100;
+    $('opacityValue').textContent = opacitySlider.value + '%'; drawGuide();
+  });
+
+  // ===== DRAW GUIDE =====
+  function drawGuide() {
+    const c = state.guideColor, o = state.guideOpacity;
+    const W = state.frameW || 300, H = state.frameH || 300;
+    const ve = 'vector-effect="non-scaling-stroke"';
+    let svg = '';
+    switch (state.rule) {
+      case 'thirds': {
+        const t1=W/3,t2=2*W/3,r1=H/3,r2=2*H/3;
+        const r = 5;
+        svg=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="${t1}" y1="0" x2="${t1}" y2="${H}" stroke="${c}" stroke-width="1" opacity="${o}" ${ve}/>
+          <line x1="${t2}" y1="0" x2="${t2}" y2="${H}" stroke="${c}" stroke-width="1" opacity="${o}" ${ve}/>
+          <line x1="0" y1="${r1}" x2="${W}" y2="${r1}" stroke="${c}" stroke-width="1" opacity="${o}" ${ve}/>
+          <line x1="0" y1="${r2}" x2="${W}" y2="${r2}" stroke="${c}" stroke-width="1" opacity="${o}" ${ve}/>
+          <circle cx="${t1}" cy="${r1}" r="${r}" fill="${c}" opacity="${o*0.9}"/>
+          <circle cx="${t2}" cy="${r1}" r="${r}" fill="${c}" opacity="${o*0.9}"/>
+          <circle cx="${t1}" cy="${r2}" r="${r}" fill="${c}" opacity="${o*0.9}"/>
+          <circle cx="${t2}" cy="${r2}" r="${r}" fill="${c}" opacity="${o*0.9}"/>
+        </svg>`; break;
+      }
+      case 'golden': {
+        const phi = 1.618;
+        const a = W/(1+phi), b = W-a, c1 = H/(1+phi), c2 = H-c1;
+
+        // Golden spiral via parametric equation: r = phi^(2θ/π)
+        // Scaled and positioned to fit from the outer frame corner to the phi-point convergence
+        // Spiral center (convergence point) at the phi intersection
+        const cx = b, cy = c1; // spiral converges near upper-right phi point
+        const maxR = Math.max(W, H) * 0.9;
+        const minR = Math.min(W, H) * 0.01;
+        const pts = [];
+        const steps = 200;
+        const maxTheta = 4 * Math.PI; // ~2 full turns
+        for (let i = 0; i <= steps; i++) {
+          const t = (i / steps) * maxTheta;
+          const r = maxR * Math.pow(1/phi, 2*t/Math.PI);
+          if (r < minR) break;
+          const px = cx + r * Math.cos(t + Math.PI);
+          const py = cy + r * Math.sin(t + Math.PI);
+          if (px >= -W*0.1 && px <= W*1.1 && py >= -H*0.1 && py <= H*1.1) {
+            pts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+          }
+        }
+        const spiralD = pts.length > 1 ? `M ${pts[0]} ` + pts.slice(1).map(p => `L ${p}`).join(' ') : '';
+
+        svg=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+          <line x1="${a}" y1="0" x2="${a}" y2="${H}" stroke="${c}" stroke-width="0.8" opacity="${o*0.4}" ${ve} stroke-dasharray="6 3"/>
+          <line x1="${b}" y1="0" x2="${b}" y2="${H}" stroke="${c}" stroke-width="0.8" opacity="${o*0.4}" ${ve} stroke-dasharray="6 3"/>
+          <line x1="0" y1="${c1}" x2="${W}" y2="${c1}" stroke="${c}" stroke-width="0.8" opacity="${o*0.4}" ${ve} stroke-dasharray="6 3"/>
+          <line x1="0" y1="${c2}" x2="${W}" y2="${c2}" stroke="${c}" stroke-width="0.8" opacity="${o*0.4}" ${ve} stroke-dasharray="6 3"/>
+          <circle cx="${a}" cy="${c1}" r="5" fill="${c}" opacity="${o*0.8}"/>
+          <circle cx="${b}" cy="${c1}" r="5" fill="${c}" opacity="${o*0.8}"/>
+          <circle cx="${a}" cy="${c2}" r="5" fill="${c}" opacity="${o*0.8}"/>
+          <circle cx="${b}" cy="${c2}" r="5" fill="${c}" opacity="${o*0.8}"/>
+          <path d="${spiralD}" fill="none" stroke="${c}" stroke-width="1.8" opacity="${o*0.85}" ${ve} stroke-linecap="round"/>
+          <circle cx="${cx}" cy="${cy}" r="4" fill="${c}" opacity="${o}"/>
+        </svg>`; break;
+      }
+      case 'symmetry': {
+        const r1 = 7, r2 = 2.5, tick = 5;
+        svg=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="${W/2}" y1="0" x2="${W/2}" y2="${H}" stroke="${c}" stroke-width="1.5" opacity="${o}" stroke-dasharray="8 4" ${ve}/>
+          <line x1="0" y1="${H/2}" x2="${W}" y2="${H/2}" stroke="${c}" stroke-width="1.5" opacity="${o}" stroke-dasharray="8 4" ${ve}/>
+          <circle cx="${W/2}" cy="${H/2}" r="${r1}" fill="none" stroke="${c}" stroke-width="1" opacity="${o*0.6}" ${ve}/>
+          <circle cx="${W/2}" cy="${H/2}" r="${r2}" fill="${c}" opacity="${o}"/>
+          <line x1="${W/4}" y1="${H/2-tick}" x2="${W/4}" y2="${H/2+tick}" stroke="${c}" stroke-width="0.8" opacity="${o*0.4}" ${ve}/>
+          <line x1="${3*W/4}" y1="${H/2-tick}" x2="${3*W/4}" y2="${H/2+tick}" stroke="${c}" stroke-width="0.8" opacity="${o*0.4}" ${ve}/>
+          <line x1="${W/2-tick}" y1="${H/4}" x2="${W/2+tick}" y2="${H/4}" stroke="${c}" stroke-width="0.8" opacity="${o*0.4}" ${ve}/>
+          <line x1="${W/2-tick}" y1="${3*H/4}" x2="${W/2+tick}" y2="${3*H/4}" stroke="${c}" stroke-width="0.8" opacity="${o*0.4}" ${ve}/>
+        </svg>`; break;
+      }
+      case 'diagonals':
+        svg=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="0" y1="0" x2="${W}" y2="${H}" stroke="${c}" stroke-width="1" opacity="${o}" ${ve}/>
+          <line x1="${W}" y1="0" x2="0" y2="${H}" stroke="${c}" stroke-width="1" opacity="${o}" ${ve}/>
+          <line x1="0" y1="0" x2="${W}" y2="${H/2}" stroke="${c}" stroke-width="0.6" opacity="${o*0.4}" stroke-dasharray="6 4" ${ve}/>
+          <line x1="0" y1="0" x2="${W/2}" y2="${H}" stroke="${c}" stroke-width="0.6" opacity="${o*0.4}" stroke-dasharray="6 4" ${ve}/>
+          <line x1="${W}" y1="0" x2="0" y2="${H/2}" stroke="${c}" stroke-width="0.6" opacity="${o*0.4}" stroke-dasharray="6 4" ${ve}/>
+          <line x1="${W}" y1="0" x2="${W/2}" y2="${H}" stroke="${c}" stroke-width="0.6" opacity="${o*0.4}" stroke-dasharray="6 4" ${ve}/>
+          <circle cx="${W/2}" cy="${H/2}" r="4" fill="${c}" opacity="${o*0.7}"/>
+        </svg>`; break;
+    }
+    guideOverlay.innerHTML = svg;
+  }
+
+  // ===== EXPORT =====
+  $('btnExport').addEventListener('click', () => {
+    if (!state.img) return;
+    const fw=state.frameW, fh=state.frameH, canvas=$('exportCanvas'), dpr=2;
+    canvas.width=fw*dpr; canvas.height=fh*dpr;
+    const ctx=canvas.getContext('2d'); ctx.scale(dpr,dpr);
+    ctx.fillStyle='#000'; ctx.fillRect(0,0,fw,fh);
+    const s=state.baseScale*(state.zoom/100), sw=state.imgW*s, sh=state.imgH*s;
+    const cx=(fw-sw)/2+state.panX, cy=(fh-sh)/2+state.panY;
+    ctx.save();
+    ctx.translate(cx+sw/2, cy+sh/2);
+    ctx.rotate(state.rotation*Math.PI/180);
+    ctx.drawImage(state.img, -sw/2, -sh/2, sw, sh);
+    ctx.restore();
+    canvas.toBlob(blob => {
+      const url=URL.createObjectURL(blob), a=document.createElement('a');
+      a.href=url; a.download='composicion_encuadre.png'; a.click(); URL.revokeObjectURL(url);
+    }, 'image/png');
+  });
+
+  window.addEventListener('resize', () => { if (state.img) layoutFrame(); });
+  drawGuide();
+
+  // =============================================
+  //  COMPOSITION ASSISTANT — v2 Accurate Engine
+  // =============================================
+
+  $('btnAssistant').addEventListener('click', runAnalysis);
+  $('assistantClose').addEventListener('click', () => assistantPanel.classList.remove('open'));
+  function renderFrameToCanvas() {
+    const canvas = $('analysisCanvas');
+    const fw = state.frameW, fh = state.frameH;
+    const scale = Math.min(1, 300 / Math.max(fw, fh));
+    const w = Math.round(fw * scale), h = Math.round(fh * scale);
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h);
+    const s = state.baseScale * (state.zoom / 100) * scale;
+    const sw = state.imgW * s, sh = state.imgH * s;
+    const cx = (w - sw) / 2 + state.panX * scale;
+    const cy = (h - sh) / 2 + state.panY * scale;
+    ctx.save();
+    ctx.translate(cx + sw / 2, cy + sh / 2);
+    ctx.rotate(state.rotation * Math.PI / 180);
+    ctx.drawImage(state.img, -sw / 2, -sh / 2, sw, sh);
+    ctx.restore();
+    return { canvas, ctx, w, h };
+  }
+
+  // Sobel edge detection
+  function detectEdges(ctx, w, h) {
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const gray = new Float32Array(w * h);
+    const d = imgData.data;
+    for (let i = 0; i < w * h; i++) {
+      gray[i] = 0.299 * d[i*4] + 0.587 * d[i*4+1] + 0.114 * d[i*4+2];
+    }
+    const edges = new Float32Array(w * h);
+    for (let y = 1; y < h - 1; y++) {
+      for (let x = 1; x < w - 1; x++) {
+        const gx = -gray[(y-1)*w+(x-1)] + gray[(y-1)*w+(x+1)]
+                  -2*gray[y*w+(x-1)] + 2*gray[y*w+(x+1)]
+                  -gray[(y+1)*w+(x-1)] + gray[(y+1)*w+(x+1)];
+        const gy = -gray[(y-1)*w+(x-1)] -2*gray[(y-1)*w+x] - gray[(y-1)*w+(x+1)]
+                  +gray[(y+1)*w+(x-1)] +2*gray[(y+1)*w+x] + gray[(y+1)*w+(x+1)];
+        edges[y * w + x] = Math.sqrt(gx * gx + gy * gy);
+      }
+    }
+    return { edges, gray };
+  }
+
+  // Find interest regions using COMBINED saliency:
+  //   - Edge energy (Sobel): finds textures, lines, detail
+  //   - Luminance isolation: finds elements that STAND OUT from their neighbors
+  //     (e.g. a dark cyclist on light pavement, a bright face in shadow)
+  // This catches both edge-heavy subjects AND contrast-based subjects.
+  function findInterestRegions(edges, gray, w, h) {
+    const gridSize = 16;
+    const cellW = w / gridSize, cellH = h / gridSize;
+    const cells = [];
+
+    // Pass 1: compute edge energy AND average luminance per cell
+    for (let gy = 0; gy < gridSize; gy++) {
+      for (let gx = 0; gx < gridSize; gx++) {
+        let edgeSum = 0, lumSum = 0, count = 0;
+        const x0 = Math.floor(gx * cellW), x1 = Math.floor((gx+1) * cellW);
+        const y0 = Math.floor(gy * cellH), y1 = Math.floor((gy+1) * cellH);
+        for (let y = y0; y < y1; y++) {
+          for (let x = x0; x < x1; x++) {
+            edgeSum += edges[y*w+x];
+            lumSum += gray[y*w+x];
+            count++;
+          }
+        }
+        cells.push({
+          gx, gy,
+          x: (gx+0.5)/gridSize, y: (gy+0.5)/gridSize,
+          energy: count > 0 ? edgeSum/count : 0,
+          lum: count > 0 ? lumSum/count : 128
+        });
+      }
+    }
+
+    // Pass 2: compute luminance isolation — how different is each cell from its neighbors?
+    // A cyclist on empty pavement has HIGH isolation; a railing among other railings has LOW.
+    for (const cell of cells) {
+      let neighborLumSum = 0, neighborCount = 0;
+      for (let dy = -2; dy <= 2; dy++) {
+        for (let dx = -2; dx <= 2; dx++) {
+          if (dx === 0 && dy === 0) continue;
+          const nx = cell.gx + dx, ny = cell.gy + dy;
+          if (nx < 0 || nx >= gridSize || ny < 0 || ny >= gridSize) continue;
+          neighborLumSum += cells[ny * gridSize + nx].lum;
+          neighborCount++;
+        }
+      }
+      const neighborAvg = neighborCount > 0 ? neighborLumSum / neighborCount : cell.lum;
+      cell.lumIsolation = Math.abs(cell.lum - neighborAvg); // 0-255 scale
+    }
+
+    // Normalize edge energy (z-score)
+    const edgeMean = cells.reduce((s,c) => s + c.energy, 0) / cells.length;
+    const edgeStd = Math.sqrt(cells.reduce((s,c) => s + (c.energy - edgeMean)**2, 0) / cells.length) || 1;
+
+    // Normalize luminance isolation (z-score)
+    const isoMean = cells.reduce((s,c) => s + c.lumIsolation, 0) / cells.length;
+    const isoStd = Math.sqrt(cells.reduce((s,c) => s + (c.lumIsolation - isoMean)**2, 0) / cells.length) || 1;
+
+    // Combined salience: max of edge z-score and isolation z-score
+    // Using MAX means: a cell is salient if it has strong edges OR strong luminance contrast
+    cells.forEach(c => {
+      const edgeZ = Math.max(0, (c.energy - edgeMean) / edgeStd);
+      const isoZ = Math.max(0, (c.lumIsolation - isoMean) / isoStd);
+      c.edgeSalience = edgeZ;
+      c.isoSalience = isoZ;
+      c.salience = Math.max(edgeZ, isoZ * 1.2); // slight boost to isolation — it's a stronger subject signal
+    });
+
+    cells.sort((a, b) => b.salience - a.salience);
+
+    // Cluster with non-max suppression
+    const peaks = [];
+    const used = new Set();
+    for (const cell of cells) {
+      if (used.has(`${cell.gx},${cell.gy}`)) continue;
+      if (cell.salience < 0.15) break;
+      peaks.push(cell);
+      for (let dy = -2; dy <= 2; dy++)
+        for (let dx = -2; dx <= 2; dx++)
+          used.add(`${cell.gx+dx},${cell.gy+dy}`);
+      if (peaks.length >= 8) break;
+    }
+
+    return { cells, peaks };
+  }
+
+  // Brightness analysis
+  function analyzeBrightness(ctx, w, h) {
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const d = imgData.data;
+    const quads = [0,0,0,0], counts = [0,0,0,0];
+    const midX = w/2, midY = h/2;
+    let total = 0;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const i = (y*w+x)*4;
+        const lum = 0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];
+        const q = (y<midY?0:2)+(x<midX?0:1);
+        quads[q] += lum; counts[q]++; total += lum;
+      }
+    }
+    for (let i=0;i<4;i++) quads[i] /= counts[i];
+    return { quads, avgBrightness: total / (w*h) };
+  }
+
+  // Contrast map: local contrast in 9 zones (3x3)
+  function analyzeContrastZones(gray, w, h) {
+    const zones = [];
+    for (let zy = 0; zy < 3; zy++) {
+      for (let zx = 0; zx < 3; zx++) {
+        const x0 = Math.floor(zx*w/3), x1 = Math.floor((zx+1)*w/3);
+        const y0 = Math.floor(zy*h/3), y1 = Math.floor((zy+1)*h/3);
+        let min = 255, max = 0, sum = 0, count = 0;
+        for (let y = y0; y < y1; y++) {
+          for (let x = x0; x < x1; x++) {
+            const v = gray[y*w+x];
+            if (v < min) min = v; if (v > max) max = v;
+            sum += v; count++;
+          }
+        }
+        zones.push({ x: (zx+0.5)/3, y: (zy+0.5)/3, contrast: max - min, avgLum: sum/count });
+      }
+    }
+    return zones;
+  }
+
+  // Gaussian score: how well a point matches a target (sigma controls strictness)
+  function gaussianScore(px, py, tx, ty, sigma) {
+    const d2 = (px-tx)**2 + (py-ty)**2;
+    return Math.exp(-d2 / (2 * sigma * sigma));
+  }
+
+  // ===== SCORING ENGINE v4 — Full range 0-100 =====
+  // Uses continuous Gaussian curves (no flat floors/ceilings) so scores spread
+  // from ~5 (terrible) to 100 (textbook perfect). sigma=0.11 creates a curve:
+  //   distance 0    → 100%    (perfect hit)
+  //   distance 0.05 → 90%     (very close — great)
+  //   distance 0.10 → 64%     (close — good)
+  //   distance 0.15 → 36%     (moderate — acceptable)
+  //   distance 0.20 → 16%     (far — weak)
+  //   distance 0.30 → 3%      (very far — poor)
+  function scoreComposition(peaks, contrastZones, rule, brightness, symData, diagData) {
+    let score = 0;
+
+    switch (rule) {
+      case 'thirds': {
+        const keyPts = [[1/3,1/3],[2/3,1/3],[1/3,2/3],[2/3,2/3]];
+        const sigma = 0.11;
+
+        // 1. Peak alignment (0-45): THE most important factor
+        // Best peak match per key point, weighted by salience
+        let peakScore = 0;
+        if (peaks.length > 0) {
+          for (const kp of keyPts) {
+            let best = 0;
+            for (const p of peaks) {
+              const g = gaussianScore(p.x, p.y, kp[0], kp[1], sigma);
+              // Position matters most; salience is a soft bonus (sqrt curve)
+              const salW = 0.4 + 0.6 * Math.sqrt(Math.min(p.salience / 2, 1));
+              best = Math.max(best, g * salW);
+            }
+            peakScore += best;
+          }
+          // Normalize by 3: one excellent match + one decent = full score
+          peakScore = Math.min(45, (peakScore / 3) * 45);
+        }
+
+        // 2. Line alignment (0-20): contrast along thirds lines (continuous)
+        let lineScore = 0;
+        for (const z of contrastZones) {
+          const nc = Math.min(z.contrast / 100, 1);
+          // Distance to nearest thirds line (continuous, not binary)
+          const dxMin = Math.min(Math.abs(z.x - 1/3), Math.abs(z.x - 2/3));
+          const dyMin = Math.min(Math.abs(z.y - 1/3), Math.abs(z.y - 2/3));
+          lineScore += nc * Math.exp(-dxMin*dxMin / 0.02) * 0.5;
+          lineScore += nc * Math.exp(-dyMin*dyMin / 0.02) * 0.5;
+        }
+        lineScore = Math.min(20, (lineScore / 4) * 20);
+
+        // 3. Off-center placement (0-15): continuous curve, not stepped
+        let offCenterScore = 0;
+        if (peaks.length > 0) {
+          const cd = Math.sqrt((peaks[0].x - 0.5)**2 + (peaks[0].y - 0.5)**2);
+          // Ideal distance from center for thirds: ~0.24 (distance from center to thirds intersection)
+          // Score peaks when subject is off-center, drops for dead-center and extreme edges
+          offCenterScore = Math.min(1, cd / 0.24) * 15;
+        }
+
+        // 4. Balance (0-10): continuous spread metric
+        const zoneE = contrastZones.map(z => z.contrast);
+        const maxZ = Math.max(...zoneE), avgZ = zoneE.reduce((a,b)=>a+b,0)/9;
+        const spread = maxZ > 0 ? avgZ / maxZ : 0;
+        const balanceScore = (1 - Math.abs(spread - 0.5) * 2) * 10;
+
+        // 5. Breathing room (0-10): continuous
+        const lowZones = contrastZones.filter(z => z.contrast < 50).length;
+        const breathScore = Math.min(10, Math.max(0, (Math.min(lowZones, 6) / 4) * 10));
+
+        score = Math.round(Math.max(0, Math.min(100,
+          peakScore + lineScore + offCenterScore + balanceScore + breathScore)));
+        break;
+      }
+
+      case 'golden': {
+        const phi = 1.618, a = 1/(1+phi), b = 1-a;
+        const keyPts = [[a,a],[b,a],[a,b],[b,b]];
+        const spiralCenter = { x: a + (b-a)*0.48, y: a + (b-a)*0.45 };
+        const sigma = 0.10;
+
+        // 1. Phi point alignment (0-40)
+        let phiScore = 0;
+        if (peaks.length > 0) {
+          for (const kp of keyPts) {
+            let best = 0;
+            for (const p of peaks) {
+              const g = gaussianScore(p.x, p.y, kp[0], kp[1], sigma);
+              best = Math.max(best, g * (0.4 + 0.6 * Math.sqrt(Math.min(p.salience / 2, 1))));
+            }
+            phiScore += best;
+          }
+          phiScore = Math.min(40, (phiScore / 3) * 40);
+        }
+
+        // 2. Spiral convergence (0-25): subject near spiral center
+        let spiralScore = 0;
+        if (peaks.length > 0) {
+          spiralScore = gaussianScore(peaks[0].x, peaks[0].y, spiralCenter.x, spiralCenter.y, 0.15) * 25;
+        }
+
+        // 3. Phi line alignment (0-15): continuous
+        let phiLineScore = 0;
+        for (const z of contrastZones) {
+          const nc = Math.min(z.contrast / 100, 1);
+          const dxa = Math.min(Math.abs(z.x - a), Math.abs(z.x - b));
+          const dya = Math.min(Math.abs(z.y - a), Math.abs(z.y - b));
+          phiLineScore += nc * Math.exp(-dxa*dxa / 0.015) * 0.5;
+          phiLineScore += nc * Math.exp(-dya*dya / 0.015) * 0.5;
+        }
+        phiLineScore = Math.min(15, (phiLineScore / 4) * 15);
+
+        // 4. Flow toward spiral center (0-10)
+        let flowScore = 0;
+        const innerZ = contrastZones.filter(z => Math.sqrt((z.x-spiralCenter.x)**2+(z.y-spiralCenter.y)**2) < 0.3);
+        const outerZ = contrastZones.filter(z => Math.sqrt((z.x-spiralCenter.x)**2+(z.y-spiralCenter.y)**2) > 0.35);
+        const innerA = innerZ.length > 0 ? innerZ.reduce((s,z)=>s+z.contrast,0)/innerZ.length : 0;
+        const outerA = outerZ.length > 0 ? outerZ.reduce((s,z)=>s+z.contrast,0)/outerZ.length : 0;
+        if (outerA > 0) flowScore = Math.min(10, (innerA / outerA - 0.5) * 10);
+        flowScore = Math.max(0, flowScore);
+
+        // 5. Breathing room (0-10)
+        const lowZ = contrastZones.filter(z => z.contrast < 50).length;
+        const breathScore = Math.min(10, Math.max(0, (Math.min(lowZ, 6) / 4) * 10));
+
+        score = Math.round(Math.max(0, Math.min(100,
+          phiScore + spiralScore + phiLineScore + flowScore + breathScore)));
+        break;
+      }
+
+      case 'symmetry': {
+        // 1. Pixel symmetry (0-40): use max axis, not average — a film can be V-symmetric only
+        const bestSym = Math.max(symData.vertical, symData.horizontal);
+        const avgSym = (symData.vertical + symData.horizontal) / 2;
+        const symScore = (bestSym * 0.7 + avgSym * 0.3) * 0.4; // rewards dominant axis
+
+        // 2. Brightness balance L/R and T/B (0-25)
+        const bq = brightness.quads;
+        const total = bq[0]+bq[1]+bq[2]+bq[3] || 1;
+        const lrDiff = Math.abs((bq[0]+bq[2]) - (bq[1]+bq[3])) / total;
+        const tbDiff = Math.abs((bq[0]+bq[1]) - (bq[2]+bq[3])) / total;
+        const balScore = Math.pow(1 - (lrDiff + tbDiff) / 2, 1.5) * 25; // power curve — drops faster for imbalance
+
+        // 3. Center alignment (0-20): continuous decay from center
+        let centerScore = 0;
+        if (peaks.length > 0) {
+          const cd = Math.sqrt((peaks[0].x-0.5)**2 + (peaks[0].y-0.5)**2);
+          centerScore = Math.exp(-cd*cd / (2 * 0.15 * 0.15)) * 20; // Gaussian centered at 0.5,0.5
+        }
+
+        // 4. Contrast zone mirror symmetry (0-15)
+        let contSym = 0;
+        for (const [ai, bi] of [[0,2],[3,5],[6,8]]) {
+          const diff = Math.abs(contrastZones[ai].contrast - contrastZones[bi].contrast);
+          const maxC = Math.max(contrastZones[ai].contrast, contrastZones[bi].contrast, 1);
+          contSym += 1 - diff / maxC;
+        }
+        const contSymScore = Math.pow(contSym / 3, 2) * 15; // squared — rewards high symmetry more
+
+        score = Math.round(Math.max(0, Math.min(100, symScore + balScore + centerScore + contSymScore)));
+        break;
+      }
+
+      case 'diagonals': {
+        const totalE = diagData.totalEnergy || 1;
+
+        // 1. Diagonal energy ratio (0-35): continuous
+        const diagRatio = (diagData.main + diagData.anti) / (totalE * 2);
+        const diagEnergyScore = Math.min(35, Math.pow(diagRatio, 0.7) * 60);
+
+        // 2. Dominant diagonal strength (0-25)
+        const maxDiag = Math.max(diagData.main, diagData.anti);
+        const diagStrength = Math.min(25, Math.pow(maxDiag / totalE, 0.7) * 35);
+
+        // 3. Peak alignment with diagonals (0-25): continuous Gaussian
+        let diagPeakScore = 0;
+        if (peaks.length > 0) {
+          for (const p of peaks.slice(0, 5)) {
+            const mainDist = Math.abs(p.x - p.y) / Math.SQRT2;
+            const antiDist = Math.abs(p.x - (1 - p.y)) / Math.SQRT2;
+            const closeDist = Math.min(mainDist, antiDist);
+            const g = Math.exp(-closeDist*closeDist / (2 * 0.1 * 0.1));
+            diagPeakScore += g * (0.4 + 0.6 * Math.sqrt(Math.min(p.salience / 2, 1)));
+          }
+          diagPeakScore = Math.min(25, (diagPeakScore / 2.5) * 25);
+        }
+
+        // 4. Cross-tension + dynamism (0-15)
+        let tensionScore = 0;
+        const centerZone = contrastZones[4];
+        const avgContrast = contrastZones.reduce((s,z)=>s+z.contrast,0)/9;
+        if (avgContrast > 0) {
+          tensionScore = Math.min(15, (centerZone.contrast / avgContrast - 0.5) * 10);
+          tensionScore = Math.max(0, tensionScore);
+        }
+
+        score = Math.round(Math.max(0, Math.min(100,
+          diagEnergyScore + diagStrength + diagPeakScore + tensionScore)));
+        break;
+      }
+    }
+
+    return score;
+  }
+
+  // Symmetry analysis
+  function analyzeSymmetry(ctx, w, h) {
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const d = imgData.data;
+    let vDiff = 0, hDiff = 0, vCount = 0, hCount = 0;
+    const midX = Math.floor(w/2), midY = Math.floor(h/2);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < midX; x++) {
+        const mx = w-1-x;
+        const i1 = (y*w+x)*4, i2 = (y*w+mx)*4;
+        vDiff += Math.abs(0.299*d[i1]+0.587*d[i1+1]+0.114*d[i1+2] - (0.299*d[i2]+0.587*d[i2+1]+0.114*d[i2+2]));
+        vCount++;
+      }
+    }
+    for (let x = 0; x < w; x++) {
+      for (let y = 0; y < midY; y++) {
+        const my = h-1-y;
+        const i1 = (y*w+x)*4, i2 = (my*w+x)*4;
+        hDiff += Math.abs(0.299*d[i1]+0.587*d[i1+1]+0.114*d[i1+2] - (0.299*d[i2]+0.587*d[i2+1]+0.114*d[i2+2]));
+        hCount++;
+      }
+    }
+    // Average pixel difference (0-255 scale), convert to percentage
+    const vAvgDiff = vDiff / vCount; // 0-255
+    const hAvgDiff = hDiff / hCount;
+    return {
+      vertical: Math.round(Math.max(0, 100 - vAvgDiff * 1.8)),
+      horizontal: Math.round(Math.max(0, 100 - hAvgDiff * 1.8))
+    };
+  }
+
+  // Diagonal energy analysis (improved: compare diagonal energy vs total)
+  function analyzeDiagonals(edges, w, h) {
+    let mainDiag = 0, antiDiag = 0, mainC = 0, antiC = 0, totalE = 0;
+    const tol = 0.06;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const nx = x/w, ny = y/h;
+        const e = edges[y*w+x];
+        totalE += e;
+        if (Math.abs(nx - ny) < tol) { mainDiag += e; mainC++; }
+        if (Math.abs(nx - (1-ny)) < tol) { antiDiag += e; antiC++; }
+      }
+    }
+    const avgTotal = totalE / (w*h);
+    return {
+      main: mainC > 0 ? mainDiag / mainC : 0,
+      anti: antiC > 0 ? antiDiag / antiC : 0,
+      totalEnergy: avgTotal
+    };
+  }
+
+  // Generate heatmap
+  function generateHeatmap(edges, w, h) {
+    const canvas = document.createElement('canvas');
+    const gridW = 24, gridH = Math.max(6, Math.round(24 * h / w));
+    canvas.width = gridW; canvas.height = gridH;
+    const ctx = canvas.getContext('2d');
+    const cellW = w/gridW, cellH = h/gridH;
+    let maxE = 0;
+    const grid = [];
+    for (let gy = 0; gy < gridH; gy++) {
+      for (let gx = 0; gx < gridW; gx++) {
+        let sum = 0, count = 0;
+        for (let y = Math.floor(gy*cellH); y < Math.floor((gy+1)*cellH); y++)
+          for (let x = Math.floor(gx*cellW); x < Math.floor((gx+1)*cellW); x++) { sum += edges[y*w+x]; count++; }
+        const avg = count > 0 ? sum/count : 0;
+        grid.push(avg);
+        if (avg > maxE) maxE = avg;
+      }
+    }
+    for (let gy = 0; gy < gridH; gy++) {
+      for (let gx = 0; gx < gridW; gx++) {
+        const v = grid[gy*gridW+gx] / (maxE||1);
+        ctx.fillStyle = `rgb(${Math.round(255*Math.min(1,v*2))},${Math.round(255*Math.max(0,Math.min(1,(v-0.25)*2)))},${Math.round(60*(1-v))})`;
+        ctx.fillRect(gx, gy, 1, 1);
+      }
+    }
+    return canvas.toDataURL();
+  }
+
+  // ===== GENERATE ADVICE =====
+  function generateAdvice(analysis) {
+    const { peaks, contrastZones, brightness, symmetry, diagonals, rule } = analysis;
+    const cards = [];
+    const tips = [];
+
+    // Where is the visual weight?
+    let weightX = 0.5, weightY = 0.5;
+    if (peaks.length > 0) {
+      const totalSal = peaks.reduce((s,p) => s + p.salience, 0);
+      weightX = peaks.reduce((s,p) => s + p.x * p.salience, 0) / totalSal;
+      weightY = peaks.reduce((s,p) => s + p.y * p.salience, 0) / totalSal;
+    }
+    const weightPos = weightX < 0.38 ? 'izquierda' : weightX > 0.62 ? 'derecha' : 'centro';
+    const weightVert = weightY < 0.38 ? 'superior' : weightY > 0.62 ? 'inferior' : 'medio';
+
+    // A clear focal point: any peak with reasonable salience
+    const hasFocalPoints = peaks.length > 0 && peaks[0].salience > 0.4;
+    const numPeaks = peaks.length;
+
+    // ===== LECTURA GENERAL DEL ENCUADRE =====
+    // Describe visual weight position regardless of rule
+    if (hasFocalPoints) {
+      const tp = peaks[0];
+      const posDesc = `zona ${weightPos}-${weightVert}`;
+      const salDesc = tp.salience > 1.5 ? 'muy dominante' : tp.salience > 0.8 ? 'claramente visible' : 'moderado';
+      cards.push({ type: 'tip', title: 'Lectura del encuadre', text: `Se detecta${numPeaks > 1 ? 'n ' + numPeaks + ' puntos de interes' : ' un punto focal principal'} en la ${posDesc}. El sujeto es ${salDesc} dentro de la composicion. El centro de gravedad visual esta desplazado hacia la ${weightPos} y la zona ${weightVert} del encuadre.` });
+    } else {
+      cards.push({ type: 'tip', title: 'Lectura del encuadre', text: 'La imagen presenta un nivel de detalle distribuido de manera relativamente uniforme. No se identifica un sujeto dominante claro. Esto puede ser intencional (paisajes, texturas, patrones) o puede indicar que el encuadre necesita un punto de anclaje mas definido para guiar la mirada del espectador.' });
+    }
+
+    // ===== ANALISIS DE LUMINANCIA =====
+    const bq = brightness.quads;
+    const topLum = bq[0] + bq[1];
+    const botLum = bq[2] + bq[3];
+    const leftLum = bq[0] + bq[2];
+    const rightLum = bq[1] + bq[3];
+    const avgB = brightness.avgBrightness;
+
+    let claveDesc;
+    if (avgB < 50) claveDesc = 'clave baja (predominan los tonos oscuros). Este tipo de iluminacion transmite misterio, drama o intimidad. Verifica que el sujeto tenga suficiente separacion tonal del fondo para no perderse en las sombras.';
+    else if (avgB < 100) claveDesc = 'clave media-baja. Los tonos oscuros predominan ligeramente, lo que puede crear una atmosfera seria o cinematografica.';
+    else if (avgB > 200) claveDesc = 'clave alta (predominan los tonos claros). Transmite ligereza, pureza o amplitud. Verifica que no se pierdan detalles importantes en las altas luces.';
+    else if (avgB > 160) claveDesc = 'clave media-alta. Los tonos claros predominan, creando una sensacion luminosa y abierta.';
+    else claveDesc = 'clave media, con un rango tonal equilibrado entre luces y sombras.';
+
+    cards.push({ type: 'tip', title: 'Luminancia y clave tonal', text: `La imagen esta en ${claveDesc} La distribucion de brillo es: superior ${topLum > botLum ? 'mas luminosa' : 'mas oscura'} que la inferior, y ${leftLum > rightLum ? 'la izquierda pesa mas' : rightLum > leftLum ? 'la derecha pesa mas' : 'equilibrada lateralmente'}. Segun Arnheim, las zonas brillantes atraen el ojo y generan "peso visual".` });
+
+    // ===== ANALISIS ESPECIFICO POR REGLA =====
+    switch (rule) {
+      case 'thirds': {
+        const keyPts = [[1/3,1/3],[2/3,1/3],[1/3,2/3],[2/3,2/3]];
+        const names = ['superior-izquierdo','superior-derecho','inferior-izquierdo','inferior-derecho'];
+        const meanings = [
+          'Es el punto de entrada natural del ojo en la cultura occidental (lectura izquierda a derecha). Ideal para posicionar al protagonista, al sujeto que inicia la accion o la mirada del espectador.',
+          'Es el punto de destino y resolucion visual. Aqui culmina el recorrido del ojo. Funciona bien para antagonistas, consecuencias de la accion o el punto de llegada de una narrativa visual.',
+          'Es el punto de peso emocional. Ancla la composicion con fuerza y fundamento. Aqui se colocan las verdades fundamentales, lo que sostiene emocionalmente la imagen.',
+          'Es el punto de cierre visual. Crea una diagonal de fuerza con el punto superior-izquierdo que mantiene la mirada dentro del encuadre. Es donde el ojo quiere descansar.'
+        ];
+
+        if (!hasFocalPoints) {
+          cards.push({ type: 'warn', title: 'Sin punto focal claro', text: 'No se detecta un sujeto dominante. La regla de tercios funciona mejor cuando hay un elemento que destaque y pueda posicionarse sobre uno de los cuatro puntos de poder. El ojo del espectador necesita un punto de anclaje para leer la imagen — sin el, la mirada vaga sin direccion.' });
+        } else {
+          const topPeak = peaks[0];
+          let bestDist = Infinity, bestIdx = 0;
+          keyPts.forEach((kp, i) => {
+            const d = Math.sqrt((topPeak.x-kp[0])**2 + (topPeak.y-kp[1])**2);
+            if (d < bestDist) { bestDist = d; bestIdx = i; }
+          });
+
+          if (bestDist < 0.12) {
+            cards.push({ type: 'good', title: `Punto de poder: ${names[bestIdx]}`, text: `El sujeto coincide con el cruce ${names[bestIdx]} de la regla de tercios. ${meanings[bestIdx]} Esta alineacion genera tension visual positiva — el espectador siente que "algo importante esta ahi" sin que sea obvio por que.` });
+          } else if (bestDist < 0.2) {
+            cards.push({ type: 'tip', title: 'Cerca del punto de tercios', text: `El foco visual esta proximo al punto ${names[bestIdx]} (a ${Math.round(bestDist*100)}% de distancia). ${meanings[bestIdx]} Un ligero ajuste de reencuadre lo alinearia con precision y reforzaria el efecto compositivo.` });
+          } else if (bestDist < 0.3) {
+            cards.push({ type: 'warn', title: 'Entre puntos de interes', text: `El sujeto cae entre los puntos de poder, en la zona ${weightPos}-${weightVert}. Cuando el sujeto esta "entre" cruces, el ojo no sabe donde detenerse. Desplaza hacia el cruce mas cercano (${names[bestIdx]}) para crear una composicion con mayor intencion.` });
+          } else {
+            cards.push({ type: 'warn', title: 'Sujeto alejado de los tercios', text: `El punto focal esta en la zona ${weightPos}-${weightVert}, alejado de los cuatro cruces de poder. La regla de tercios busca que el sujeto este fuera del centro para crear dinamismo y tension. El ojo se siente atraido por los cruces de manera natural.` });
+          }
+
+          // Center analysis
+          const centerDist = Math.sqrt((topPeak.x-0.5)**2 + (topPeak.y-0.5)**2);
+          if (centerDist < 0.08) {
+            cards.push({ type: 'warn', title: 'Sujeto centrado', text: 'El sujeto principal esta practicamente en el centro geometrico del encuadre. Una composicion centrada puede sentirse estatica, "muerta" o formal. En cine, centrar al sujeto se usa intencionalmente para transmitir control (Kubrick, Anderson) o confrontacion directa. Si no es intencional, desplaza el sujeto hacia uno de los cruces de tercios para generar dinamismo.' });
+          } else if (centerDist > 0.3) {
+            cards.push({ type: 'tip', title: 'Sujeto muy desplazado', text: `El sujeto esta considerablemente alejado del centro (zona ${weightPos}-${weightVert}). Esto genera mucha tension visual y espacio negativo. Puede ser muy expresivo si es intencional — el espacio vacio "habla" tanto como el sujeto. En composicion audiovisual, este tipo de encuadre sugiere soledad, desequilibrio o anticipacion.` });
+          }
+        }
+
+        // Noseroom / Headroom analysis
+        if (peaks.length > 0) {
+          const tp = peaks[0];
+          const headroom = tp.y;
+
+          if (headroom < 0.15) {
+            cards.push({ type: 'tip', title: 'Headroom reducido', text: 'Hay poco espacio entre el sujeto y el borde superior del encuadre. Esto puede transmitir confianza, poder o sofocacion — como si el personaje "llenara" el espacio. En retrato, poco headroom genera intimidad o presion. Verifica que sea intencional.' });
+          } else if (headroom > 0.6) {
+            cards.push({ type: 'tip', title: 'Headroom amplio', text: 'Hay mucho espacio sobre el sujeto. Esto transmite vulnerabilidad, insignificancia o contemplacion — el personaje se siente "aplastado" por el entorno o la situacion. En composicion audiovisual, el exceso de headroom es una herramienta narrativa poderosa para comunicar la relacion del personaje con su mundo.' });
+          }
+
+          // Noseroom (looking space)
+          if (tp.x < 0.35) {
+            cards.push({ type: 'tip', title: 'Espacio de mirada (noseroom)', text: 'El sujeto esta en el tercio izquierdo, dejando espacio hacia la derecha. Si el sujeto "mira" o se mueve hacia la derecha, este espacio es correcto — da "aire" para respirar y anticipar el movimiento. Si mira hacia la izquierda (hacia el borde cercano), la composicion puede sentirse claustrofobica.' });
+          } else if (tp.x > 0.65) {
+            cards.push({ type: 'tip', title: 'Espacio de mirada (noseroom)', text: 'El sujeto esta en el tercio derecho, dejando espacio hacia la izquierda. Verifica que la direccion de la mirada o el movimiento del sujeto apunte hacia el espacio abierto. Cuando el sujeto "mira al borde", el espectador siente tension o incomodidad — usalo solo si es intencional.' });
+          }
+        }
+
+        // Line structure
+        const thirdLines = [1/3, 2/3];
+        let vertAlign = 0, horizAlign = 0;
+        for (const z of contrastZones) {
+          if (z.contrast < 20) continue;
+          for (const tl of thirdLines) {
+            if (Math.abs(z.x - tl) < 0.12) vertAlign++;
+            if (Math.abs(z.y - tl) < 0.12) horizAlign++;
+          }
+        }
+        if (vertAlign >= 2 && horizAlign >= 2) {
+          cards.push({ type: 'good', title: 'Estructura en tercios', text: 'Elementos de alto contraste se distribuyen sobre las lineas de tercios en ambas direcciones. Esto indica que bordes naturales, horizontes, caminos o arquitectura refuerzan la grilla compositiva. La imagen "respira" dentro de la estructura.' });
+        } else if (vertAlign >= 2 || horizAlign >= 2) {
+          cards.push({ type: 'tip', title: 'Alineacion parcial', text: `Se detecta alineacion con las lineas ${vertAlign >= 2 ? 'verticales' : 'horizontales'} de tercios. Los elementos de contraste coinciden con la grilla en una direccion. Para fortalecer la composicion, busca alinear tambien con las lineas ${vertAlign >= 2 ? 'horizontales' : 'verticales'}.` });
+        }
+
+        // Brightness/horizon
+        if (topLum > botLum + 40) {
+          tips.push('La zona superior es notablemente mas luminosa que la inferior. Si hay un horizonte visible, intenta ubicarlo sobre la linea inferior de tercios (a 2/3 de altura) para dar protagonismo al cielo.');
+        } else if (botLum > topLum + 40) {
+          tips.push('La zona inferior es mas luminosa. Si hay un horizonte, ubicalo sobre la linea superior de tercios (a 1/3 de altura) para dar protagonismo al suelo o primer plano.');
+        }
+
+        // Visual weight (Arnheim)
+        const lrImbalance = Math.abs(leftLum - rightLum) / (leftLum + rightLum + 1);
+        if (lrImbalance > 0.15) {
+          const heavySide = leftLum > rightLum ? 'izquierda' : 'derecha';
+          cards.push({ type: 'tip', title: 'Peso visual lateral (Arnheim)', text: `El peso visual se carga hacia la ${heavySide}. Segun Rudolf Arnheim, las zonas brillantes atraen la mirada y generan "peso" psicologico. Este desequilibrio crea una fuerza de tension lateral. Puedes usarlo a tu favor para crear dinamismo, o rebalancear desplazando el encuadre si buscas armonia y estabilidad.` });
+        }
+
+        // Multiple interest points
+        if (numPeaks >= 2) {
+          const p1 = peaks[0], p2 = peaks[1];
+          const dist = Math.sqrt((p1.x-p2.x)**2 + (p1.y-p2.y)**2);
+          if (dist > 0.3) {
+            tips.push(`Se detectan al menos ${numPeaks} puntos de interes separados. La distancia entre los dos principales crea una linea de tension visual que guia el ojo de uno a otro. Verifica que esta relacion sea parte de tu narrativa visual.`);
+          }
+        }
+        break;
+      }
+
+      case 'golden': {
+        const phi = 1.618, a = 1/(1+phi), b = 1-a;
+        const goldenPts = [[a,a],[b,a],[a,b],[b,b]];
+        const spiralCenter = { x: a + (b-a)*0.48, y: a + (b-a)*0.45 };
+
+        // Explain the golden ratio
+        cards.push({ type: 'tip', title: 'Sobre la proporcion aurea', text: `La proporcion aurea (Phi = 1.618) divide el espacio en proporciones de 38.2% y 61.8%. Es ligeramente diferente de los tercios (33/66%). Las intersecciones Phi generan puntos de armonia natural que el ojo humano percibe como "correctos" sin saber por que. La espiral aurea indica como la mirada deberia fluir: de lo general a lo especifico, convergiendo hacia el centro de interes.` });
+
+        if (!hasFocalPoints) {
+          cards.push({ type: 'warn', title: 'Sin sujeto dominante', text: 'La imagen no tiene un punto focal claro que pueda alinearse con las proporciones aureas. Para aprovechar la espiral, necesitas un sujeto o detalle que atraiga la mirada hacia el nucleo del espiral. Reencuadra para destacar un elemento.' });
+        } else {
+          const tp = peaks[0];
+          let bestDist = Infinity, bestGP = 0;
+          goldenPts.forEach((gp, i) => {
+            const d = Math.sqrt((tp.x-gp[0])**2 + (tp.y-gp[1])**2);
+            if (d < bestDist) { bestDist = d; bestGP = i; }
+          });
+
+          if (bestDist < 0.1) {
+            cards.push({ type: 'good', title: 'Interseccion Phi precisa', text: 'El punto focal principal coincide con una de las cuatro intersecciones aureas. Esta alineacion genera una sensacion de armonia profunda — el equilibrio visual se siente natural y satisfactorio, como si la imagen "encajara" perfectamente.' });
+          } else if (bestDist < 0.2) {
+            cards.push({ type: 'tip', title: 'Cerca del punto aureo', text: `El sujeto esta a ${Math.round(bestDist*100)}% de distancia del punto Phi mas cercano. Casi coincide con la proporcion aurea. Un ligero ajuste de reencuadre (panea la imagen) alinearia el sujeto con precision y reforzaria la armonia compositiva.` });
+          } else {
+            cards.push({ type: 'warn', title: 'Fuera de las proporciones aureas', text: `El sujeto esta en la zona ${weightPos}-${weightVert}, alejado de las intersecciones Phi. La proporcion aurea funciona mejor cuando el punto de mayor interes coincide con uno de los cuatro cruces. Desplaza el encuadre para buscar la alineacion.` });
+          }
+
+          // Spiral convergence
+          const spiralDist = Math.sqrt((tp.x-spiralCenter.x)**2 + (tp.y-spiralCenter.y)**2);
+          if (spiralDist < 0.1) {
+            cards.push({ type: 'good', title: 'Convergencia espiral', text: 'El punto focal converge con el centro de la espiral aurea — el punto de maximo poder de atraccion visual. La mirada del espectador "viaja" por la espiral hasta llegar al sujeto. Es la posicion mas armonica posible dentro de este sistema.' });
+          } else if (spiralDist < 0.2) {
+            cards.push({ type: 'tip', title: 'Cerca del nucleo espiral', text: `El sujeto esta proximo al centro de la espiral aurea. El ojo tiende a recorrer la espiral desde el exterior hacia el interior — posicionar el detalle mas importante en el nucleo hace que el recorrido visual culmine en el punto correcto.` });
+          } else {
+            tips.push('El sujeto esta lejos del centro de la espiral aurea. Intenta que el detalle mas importante de la imagen se acerque al nucleo de la espiral — ahi es donde el ojo quiere llegar al final de su recorrido.');
+          }
+        }
+
+        // Flow analysis
+        const innerZones = contrastZones.filter(z => Math.sqrt((z.x-spiralCenter.x)**2+(z.y-spiralCenter.y)**2) < 0.25);
+        const outerZones = contrastZones.filter(z => Math.sqrt((z.x-spiralCenter.x)**2+(z.y-spiralCenter.y)**2) > 0.35);
+        const innerAvg = innerZones.length > 0 ? innerZones.reduce((s,z)=>s+z.contrast,0)/innerZones.length : 0;
+        const outerAvg = outerZones.length > 0 ? outerZones.reduce((s,z)=>s+z.contrast,0)/outerZones.length : 0;
+        if (innerAvg > outerAvg * 1.3) {
+          cards.push({ type: 'good', title: 'Flujo de complejidad', text: 'El detalle y contraste aumentan progresivamente hacia el interior de la espiral. Esto es ideal: la mirada fluye naturalmente desde las zonas simples del exterior hacia el centro de complejidad. Como en una espiral natural (caracol, galaxia), la riqueza visual se concentra hacia adentro.' });
+        } else if (outerAvg > innerAvg * 1.5) {
+          cards.push({ type: 'warn', title: 'Flujo invertido', text: 'El mayor detalle y contraste esta en los bordes del encuadre, no en el centro de la espiral. Esto invierte el flujo natural — la mirada se distrae en la periferia en lugar de converger. Reencuadra para que la complejidad visual aumente hacia el nucleo de la espiral.' });
+        } else {
+          cards.push({ type: 'tip', title: 'Flujo visual neutro', text: 'El contraste se distribuye de manera similar entre el centro y la periferia de la espiral. Para un flujo espiral mas claro, busca que el area de mayor detalle o contraste este en el nucleo y que el exterior sea mas limpio y simple.' });
+        }
+
+        // Arnheim weight in golden context
+        const lrImbalance = Math.abs(leftLum - rightLum) / (leftLum + rightLum + 1);
+        if (lrImbalance > 0.15) {
+          const heavySide = leftLum > rightLum ? 'izquierda' : 'derecha';
+          tips.push(`El peso luminico se inclina hacia la ${heavySide}. En proporcion aurea, el equilibrio de masas visuales es fundamental — la armonia Phi se rompe si un lado "pesa" demasiado.`);
+        }
+        break;
+      }
+
+      case 'symmetry': {
+        const vSym = symmetry.vertical, hSym = symmetry.horizontal;
+        const bestAxis = vSym > hSym ? 'vertical' : 'horizontal';
+        const bestVal = Math.max(vSym, hSym);
+        const worstVal = Math.min(vSym, hSym);
+
+        // General symmetry reading
+        cards.push({ type: 'tip', title: 'Lectura de simetria', text: `Simetria vertical: ${vSym}%. Simetria horizontal: ${hSym}%. La simetria comunica control, orden, perfeccion, divinidad o artificialidad. Una imagen simetrica se siente "construida", no capturada. Kubrick usaba simetria obsesiva en 2001 y The Shining para generar inquietud en espacios aparentemente perfectos. Wes Anderson la usa para comunicar el mundo interior controlado de sus personajes.` });
+
+        if (bestVal > 70) {
+          cards.push({ type: 'good', title: `Simetria ${bestAxis} fuerte`, text: `Con ${bestVal}% de simetria ${bestAxis}, la imagen transmite estabilidad y poder visual. Este nivel de simetria es dificil de lograr y genera un impacto inmediato en el espectador. La imagen se siente monumental, solemne o irreal — dependiendo del contenido.` });
+        } else if (bestVal > 50) {
+          cards.push({ type: 'tip', title: 'Simetria parcial', text: `Hay equilibrio moderado (${bestVal}% en eje ${bestAxis}). La simetria existe pero no domina — esto puede sentirse como un "casi" que el ojo detecta como imperfeccion. Si buscas simetria, centra con mas precision sobre el eje ${bestAxis}. Si prefieres asimetria expresiva, rompe el equilibrio con intencion.` });
+        } else {
+          cards.push({ type: 'warn', title: 'Baja simetria', text: `V: ${vSym}%, H: ${hSym}%. No hay equilibrio simetrico claro. Si el objetivo es una composicion simetrica, necesitas centrar el sujeto y alinear las masas visuales con precision. Si la asimetria es intencional, esta composicion funciona mejor con otra regla (tercios o diagonales) que aprovecha el desequilibrio.` });
+        }
+
+        if (hasFocalPoints) {
+          const cd = Math.sqrt((peaks[0].x-0.5)**2 + (peaks[0].y-0.5)**2);
+          if (cd > 0.18) {
+            cards.push({ type: 'warn', title: 'Sujeto fuera del eje', text: `El sujeto esta desplazado hacia ${weightPos}-${weightVert}, lejos del eje central. En composicion simetrica, el sujeto debe estar sobre el eje de simetria para que la imagen funcione. Un sujeto descentrado en un encuadre simetrico crea una disonancia visual — el espectador siente que "algo esta mal".` });
+          } else if (cd < 0.08) {
+            cards.push({ type: 'good', title: 'Sujeto centrado en el eje', text: 'El punto focal esta centrado sobre el eje de simetria. Como en The Grand Budapest Hotel o 2001: A Space Odyssey — la perfeccion del encuadre simetrico centrado comunica el mundo interior del personaje, control absoluto o una realidad artificialmente ordenada.' });
+          } else {
+            cards.push({ type: 'tip', title: 'Sujeto ligeramente desplazado', text: `El sujeto esta cerca del centro pero no exactamente sobre el eje (desplazado hacia ${weightPos}). Este "casi-centro" puede crear una tension sutil. Si buscas simetria pura, ajusta para centrar. Si buscas una ruptura intencional, desplaza mas para que la asimetria sea evidente y no parezca un error.` });
+          }
+        }
+
+        // Luminance balance
+        const lrBalance = Math.abs((bq[0]+bq[2]) - (bq[1]+bq[3])) / ((bq[0]+bq[1]+bq[2]+bq[3])||1) * 100;
+        if (lrBalance > 20) {
+          cards.push({ type: 'tip', title: 'Desequilibrio luminico', text: `Hay un desequilibrio del ${Math.round(lrBalance)}% en luminancia entre izquierda y derecha. Segun Arnheim, las areas brillantes generan "peso visual". En una composicion simetrica, este desequilibrio puede romper la ilusion de perfeccion — el ojo percibe que un lado "pesa" mas que el otro.` });
+        } else if (lrBalance < 8) {
+          cards.push({ type: 'good', title: 'Equilibrio luminico', text: 'La luminancia esta bien equilibrada entre ambos lados del encuadre. Esto refuerza la simetria visual — no solo las formas estan espejadas, tambien las masas de luz.' });
+        }
+
+        // Cross-axis analysis
+        if (worstVal > 40 && bestVal > 60) {
+          tips.push('Hay simetria significativa en ambos ejes. Una imagen con doble simetria (vertical y horizontal) se percibe como extremadamente formal o irreal — como un mandala o un diseno arquitectonico.');
+        }
+        break;
+      }
+
+      case 'diagonals': {
+        const { main, anti, totalEnergy } = diagonals;
+        const maxDiag = Math.max(main, anti);
+        const minDiag = Math.min(main, anti);
+        const dominantDir = main > anti ? 'descendente' : 'ascendente';
+        const diagRatio = totalEnergy > 0 ? maxDiag / totalEnergy : 0;
+
+        // Explain diagonals theory
+        cards.push({ type: 'tip', title: 'Teoria de las diagonales', text: 'Las diagonales son las lineas con mayor velocidad visual — el ojo "viaja" por ellas mas rapido que por horizontales o verticales. Crean movimiento, energia, inestabilidad y dinamismo. La diagonal ascendente (de abajo-izquierda a arriba-derecha) transmite esperanza, ascension y victoria. La diagonal descendente (de arriba-izquierda a abajo-derecha) transmite caida, tension, problema o destino.' });
+
+        if (diagRatio > 1.8) {
+          const emotion = main > anti
+            ? 'La diagonal descendente domina: el ojo "baja", transmitiendo peso, gravedad, caida o destino inevitable. Es la diagonal del drama.'
+            : 'La diagonal ascendente domina: el ojo "sube", transmitiendo esperanza, superacion, ascenso o liberacion. Es la diagonal del triunfo.';
+          cards.push({ type: 'good', title: `Diagonal ${dominantDir} fuerte`, text: `Hay una presencia clara de lineas diagonales ${dominantDir}s que guian la mirada a traves del encuadre. ${emotion}` });
+        } else if (diagRatio > 1.2) {
+          cards.push({ type: 'tip', title: 'Diagonal presente pero debil', text: `Se detecta actividad diagonal ${dominantDir} pero no domina la composicion. Para reforzar las diagonales, prueba rotar ligeramente la imagen (5-15 grados) o desplazar el encuadre para que las lineas naturales del contenido coincidan con las diagonales del marco.` });
+        } else {
+          cards.push({ type: 'warn', title: 'Sin diagonales claras', text: 'No se detectan lineas diagonales fuertes en la imagen. Si elegiste esta regla, necesitas que el contenido tenga lineas oblicuas, arquitectura inclinada, caminos en perspectiva, o puedes rotar la imagen para crearlas artificialmente. Sin diagonales, la composicion carece del dinamismo y la energia que esta regla propone.' });
+        }
+
+        // Cross tension
+        const bothStrong = Math.min(main, anti) / (totalEnergy||1) > 1.0;
+        if (bothStrong) {
+          cards.push({ type: 'good', title: 'Tension cruzada (X)', text: 'Ambas diagonales estan activas y crean una "X" de tension visual. El punto donde se cruzan (centro del encuadre) se convierte en un imán para la mirada. Es una composicion extremadamente dinamica — transmite conflicto, energia contenida o explosion visual.' });
+        } else if (minDiag / (totalEnergy||1) > 0.5) {
+          cards.push({ type: 'tip', title: 'Segunda diagonal', text: `Ademas de la diagonal ${dominantDir} principal, hay actividad en la diagonal opuesta. Esto crea una composicion mas compleja con multiples lineas de fuerza. Si ambas se refuerzan, puedes crear una X de tension visual muy poderosa.` });
+        }
+
+        // Subject on diagonal
+        if (hasFocalPoints) {
+          const p = peaks[0];
+          const mainDist = Math.abs(p.x - p.y) / Math.SQRT2;
+          const antiDist = Math.abs(p.x - (1-p.y)) / Math.SQRT2;
+          const onDiag = Math.min(mainDist, antiDist);
+          const whichDiag = mainDist < antiDist ? 'descendente' : 'ascendente';
+          if (onDiag < 0.08) {
+            cards.push({ type: 'good', title: 'Sujeto sobre la diagonal', text: `El punto focal esta posicionado directamente sobre la diagonal ${whichDiag}. Las lineas de fuerza guian el ojo directamente hacia el sujeto — es como un camino visual que lleva al espectador exactamente donde quieres que mire.` });
+          } else if (onDiag < 0.15) {
+            cards.push({ type: 'tip', title: 'Sujeto cerca de la diagonal', text: `El sujeto esta proximo a la diagonal ${whichDiag} pero no exactamente sobre ella. Un ligero ajuste de reencuadre pondria al sujeto directamente sobre la linea de fuerza, reforzando el recorrido visual.` });
+          } else {
+            tips.push('El sujeto no esta sobre ninguna de las dos diagonales. Para que las diagonales funcionen como herramienta compositiva, el punto de interes deberia coincidir con una linea de fuerza diagonal — asi el ojo lo encuentra siguiendo el camino natural de la diagonal.');
+          }
+        }
+
+        // Rotation suggestion
+        if (state.rotation === 0 && diagRatio < 1.3) {
+          tips.push('La imagen no esta rotada y las diagonales naturales son debiles. Prueba una rotacion de 5 a 15 grados: convierte las lineas horizontales y verticales del contenido en diagonales, creando dinamismo artificial. Es una tecnica comun en fotografia de accion y editorial.');
+        } else if (Math.abs(state.rotation) > 0) {
+          tips.push(`La imagen tiene ${Math.abs(state.rotation).toFixed(1)} grados de rotacion. Esto transforma las lineas del contenido en diagonales. Verifica que la rotacion sea expresiva y no parezca accidental — una rotacion sutil (2-3 grados) se percibe como error, mientras que una marcada (8-15 grados) se lee como intencion.`);
+        }
+        break;
+      }
+    }
+
+    // ===== OBSERVACIONES UNIVERSALES =====
+    // Zoom
+    if (state.zoom > 150) {
+      tips.push(`El zoom esta al ${state.zoom}%. Un recorte muy cerrado reduce la resolucion final de la imagen exportada. Verifica que la calidad sea aceptable para el uso previsto.`);
+    } else if (state.zoom > 100 && state.zoom <= 150) {
+      tips.push(`Zoom al ${state.zoom}%. Un recorte moderado que permite concentrar la atencion en el sujeto sin perder demasiada resolucion.`);
+    }
+
+    // Rotation warning
+    if (Math.abs(state.rotation) > 3 && Math.abs(state.rotation) < 8 && rule !== 'diagonals') {
+      tips.push('La imagen tiene una ligera inclinacion. Si no es intencional, puede percibirse como un error tecnico (horizonte torcido). Si es expresiva, considera aumentarla para que sea mas evidente.');
+    }
+
+    // Contrast distribution
+    const highContrastZones = contrastZones.filter(z => z.contrast > 40);
+    if (highContrastZones.length > 0) {
+      const hcPositions = highContrastZones.slice(0, 3).map(z => {
+        const px = z.x < 0.33 ? 'izquierda' : z.x > 0.66 ? 'derecha' : 'centro';
+        const py = z.y < 0.33 ? 'arriba' : z.y > 0.66 ? 'abajo' : 'medio';
+        return `${px}-${py}`;
+      });
+      tips.push(`Se detectan ${highContrastZones.length} zonas de alto contraste (${hcPositions.join(', ')}). Las areas de mayor contraste tonal atraen la mirada — funcionan como "imanes" visuales. Verifica que coincidan con los puntos de interes de tu composicion.`);
+    }
+
+    return { cards, tips };
+  }
+
+  // ===== RUN ANALYSIS =====
+  function runAnalysis() {
+    if (!state.img) return;
+
+    const btn = $('btnAssistant');
+    btn.classList.add('analyzing');
+    assistantPanel.classList.add('open');
+
+    // Show loading
+    assistantBody.innerHTML = `
+      <div class="assistant-loading">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Analizando composicion...</div>
+      </div>`;
+
+    setTimeout(() => {
+      const { canvas, ctx, w, h } = renderFrameToCanvas();
+      const { edges, gray } = detectEdges(ctx, w, h);
+      const { cells, peaks } = findInterestRegions(edges, gray, w, h);
+      const brightness = analyzeBrightness(ctx, w, h);
+      const symData = analyzeSymmetry(ctx, w, h);
+      const diagData = analyzeDiagonals(edges, w, h);
+      const contrastZones = analyzeContrastZones(gray, w, h);
+      const heatmapSrc = generateHeatmap(edges, w, h);
+
+      const analysis = {
+        peaks, contrastZones, brightness,
+        symmetry: symData, diagonals: diagData, rule: state.rule
+      };
+
+      const advice = generateAdvice(analysis);
+      renderAssistant(advice, heatmapSrc);
+      btn.classList.remove('analyzing');
+    }, 300);
+  }
+
+  // ===== RENDER ASSISTANT PANEL =====
+  function renderAssistant(advice, heatmapSrc) {
+    const { cards, tips } = advice;
+
+    let html = '';
+
+    // Title section
+    html += `
+      <div class="score-section">
+        <div class="score-label">Analisis compositivo &mdash; ${ruleNames[state.rule]}</div>
+      </div>`;
+
+    // Heatmap
+    html += `
+      <div class="heatmap-container">
+        <div class="heatmap-label">Mapa de interes visual (bordes detectados)</div>
+        <img class="heatmap-canvas" src="${heatmapSrc}" alt="Heatmap">
+      </div>`;
+
+    // Analysis cards
+    cards.forEach(card => {
+      const iconMap = { good: '&#10003;', tip: '&#9672;', warn: '&#9888;' };
+      const typeClass = card.type === 'good' ? 'good' : card.type === 'tip' ? 'tip' : '';
+      html += `
+        <div class="analysis-card ${typeClass}">
+          <div class="analysis-card-title">
+            <span class="card-icon">${iconMap[card.type] || '&#9672;'}</span>
+            ${card.title}
+          </div>
+          <p>${card.text}</p>
+        </div>`;
+    });
+
+    // Tips
+    if (tips.length > 0) {
+      html += `<div style="margin-top:4px;">
+        <div class="score-label" style="margin-bottom:10px;">Sugerencias del fotografo</div>
+        <div class="suggestion-list">`;
+      tips.forEach(t => {
+        html += `<div class="suggestion-item"><div class="suggestion-bullet"></div><span>${t}</span></div>`;
+      });
+      html += `</div></div>`;
+    }
+
+    // Footer note
+    html += `<div style="margin-top:8px; padding-top:12px; border-top:1px solid #222;">
+      <p style="font-size:10px; color:#444; line-height:1.5; font-family:'Space Mono',monospace; text-transform:uppercase; letter-spacing:0.5px;">
+        Analisis basado en deteccion de bordes, aislamiento de luminancia y teoria compositiva. Mueve la imagen, cambia la regla o el encuadre y consulta de nuevo.
+      </p>
+    </div>`;
+
+    assistantBody.innerHTML = html;
+  }
+
+})();
+</script>
+</body>
+</html>

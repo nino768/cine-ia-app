@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COMPOSICIÓN VISUAL — LABORATORIO PENSAMIENTO AUDIOVISUAL SESIÓN 6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:  #000000;
+      --white:  #F2F0EB;
+      --red:    #FF1A1A;
+      --yellow: #F5C400;
+      --grey:   #1A1A1A;
+      --dark-grey: #2A2A2A;
+      --border: 3px solid #F2F0EB;
+      --border-thick: 6px solid #F2F0EB;
+      --border-red: 4px solid #FF1A1A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--black);
+      color: var(--white);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      cursor: crosshair;
+    }
+
+    /* =============================================
+       TYPOGRAPHY
+    ============================================= */
+    .display-xl {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(80px, 16vw, 210px);
+      line-height: 0.85;
+      letter-spacing: -2px;
+      text-transform: uppercase;
+    }
+
+    .display-lg {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 9vw, 112px);
+      line-height: 0.9;
+      letter-spacing: -1px;
+      text-transform: uppercase;
+    }
+
+    .display-md {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(32px, 6vw, 72px);
+      line-height: 0.95;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+    }
+
+    .display-sm {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(24px, 4vw, 48px);
+      line-height: 1;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .text-xl {
+      font-size: clamp(18px, 3vw, 28px);
+      line-height: 1.4;
+      font-weight: 400;
+    }
+
+    .text-lg {
+      font-size: clamp(16px, 2.5vw, 22px);
+      line-height: 1.5;
+      font-weight: 400;
+    }
+
+    .text-md {
+      font-size: clamp(14px, 2vw, 18px);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .text-sm {
+      font-size: clamp(12px, 1.5vw, 16px);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .text-mono {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .text-bold { font-weight: 700; }
+    .text-italic { font-style: italic; }
+    .text-uppercase { text-transform: uppercase; }
+    .text-center { text-align: center; }
+
+    /* =============================================
+       COLORS & ACCENTS
+    ============================================= */
+    .text-red { color: var(--red); }
+    .text-yellow { color: var(--yellow); }
+    .text-grey { color: #999; }
+
+    .bg-red { background-color: var(--red); }
+    .bg-yellow { background-color: var(--yellow); }
+    .bg-grey { background-color: var(--dark-grey); }
+
+    /* =============================================
+       SPACING
+    ============================================= */
+    .margin-top-xl { margin-top: 120px; }
+    .margin-top-lg { margin-top: 80px; }
+    .margin-top-md { margin-top: 60px; }
+    .margin-top-sm { margin-top: 30px; }
+
+    .margin-bottom-xl { margin-bottom: 120px; }
+    .margin-bottom-lg { margin-bottom: 80px; }
+    .margin-bottom-md { margin-bottom: 60px; }
+    .margin-bottom-sm { margin-bottom: 30px; }
+
+    .padding-xl { padding: 60px; }
+    .padding-lg { padding: 40px; }
+    .padding-md { padding: 30px; }
+    .padding-sm { padding: 20px; }
+
+    /* =============================================
+       LAYOUT
+    ============================================= */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .container-sm {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 40px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+    @media (max-width: 768px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .padding-xl { padding: 30px; }
+      .container, .container-sm { padding: 0 20px; }
+    }
+
+    /* =============================================
+       BORDERS & DIVIDERS
+    ============================================= */
+    .border-top { border-top: var(--border); }
+    .border-bottom { border-bottom: var(--border); }
+    .border-left { border-left: var(--border); }
+    .border-right { border-right: var(--border); }
+    .border-all { border: var(--border); }
+
+    .border-thick { border: var(--border-thick); }
+    .border-red { border: var(--border-red); }
+
+    .divider {
+      width: 100%;
+      height: 3px;
+      background-color: var(--white);
+      margin: 60px 0;
+    }
+
+    .divider-yellow {
+      width: 100%;
+      height: 3px;
+      background-color: var(--yellow);
+      margin: 60px 0;
+    }
+
+    .divider-red {
+      width: 100%;
+      height: 4px;
+      background-color: var(--red);
+      margin: 60px 0;
+    }
+
+    /* =============================================
+       HERO SECTION
+    ============================================= */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 60px 40px;
+      border-bottom: var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255, 26, 26, 0.1) 0%, transparent 70%);
+      top: -200px;
+      right: -200px;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+    }
+
+    .hero-subtitle {
+      color: var(--yellow);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .hero-title {
+      margin-bottom: 40px;
+    }
+
+    .hero-description {
+      font-size: clamp(16px, 2vw, 24px);
+      line-height: 1.6;
+      max-width: 800px;
+      margin: 0 auto 40px;
+      color: #CCC;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 48px;
+      background: var(--red);
+      color: var(--white);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(24px, 4vw, 36px);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 3px solid var(--red);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-cta::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .hero-cta:hover {
+      background: transparent;
+      color: var(--red);
+      transform: scale(1.05);
+    }
+
+    .hero-cta:hover::before {
+      left: 100%;
+    }
+
+    .hero-cta-icon {
+      font-size: 1.2em;
+      transition: transform 0.3s ease;
+    }
+
+    .hero-cta:hover .hero-cta-icon {
+      transform: translateX(6px);
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-top: 60px;
+    }
+
+    .meta-item {
+      text-align: center;
+    }
+
+    .meta-value {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      color: var(--yellow);
+      display: block;
+    }
+
+    .meta-label {
+      font-size: 12px;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* =============================================
+       BLOCK/SECTION
+    ============================================= */
+    .block {
+      padding: 80px 40px;
+      border-bottom: var(--border);
+    }
+
+    .block-dark {
+      background-color: var(--dark-grey);
+    }
+
+    .block-title {
+      display: flex;
+      align-items: baseline;
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .block-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 80px;
+      color: var(--yellow);
+      line-height: 0.8;
+      min-width: 120px;
+    }
+
+    .block-heading {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .block-time {
+      font-size: 12px;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .block-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(32px, 5vw, 64px);
+      line-height: 0.95;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    /* =============================================
+       CONTENT CARDS
+    ============================================= */
+    .card {
+      border: var(--border);
+      padding: 40px;
+      background-color: var(--grey);
+    }
+
+    .card.card-dark {
+      background-color: var(--dark-grey);
+    }
+
+    .card-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(20px, 4vw, 36px);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+
+    .card-subtitle {
+      font-size: 14px;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+
+    .card-content {
+      line-height: 1.8;
+      color: #E0E0E0;
+    }
+
+    .card-content p {
+      margin-bottom: 15px;
+    }
+
+    .card-content strong {
+      color: var(--yellow);
+    }
+
+    /* =============================================
+       KEY CONCEPTS
+    ============================================= */
+    .concept-list {
+      list-style: none;
+    }
+
+    .concept-list li {
+      margin-bottom: 30px;
+      padding-left: 40px;
+      position: relative;
+      line-height: 1.8;
+    }
+
+    .concept-list li::before {
+      content: '▬';
+      position: absolute;
+      left: 0;
+      color: var(--yellow);
+      font-size: 18px;
+    }
+
+    .concept-highlight {
+      background-color: rgba(245, 196, 0, 0.1);
+      border-left: 4px solid var(--yellow);
+      padding: 20px;
+      margin: 30px 0;
+    }
+
+    .concept-highlight strong {
+      color: var(--yellow);
+    }
+
+    /* =============================================
+       ACTIVITY BOXES
+    ============================================= */
+    .activity {
+      border: 4px solid var(--red);
+      padding: 40px;
+      background-color: rgba(255, 26, 26, 0.05);
+      margin: 40px 0;
+    }
+
+    .activity-title {
+      color: var(--red);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .activity-title::before {
+      content: '✎';
+      font-size: 32px;
+    }
+
+    .activity-content {
+      color: #E0E0E0;
+      line-height: 1.8;
+    }
+
+    .activity-content ol, .activity-content ul {
+      margin-left: 20px;
+      margin-top: 15px;
+    }
+
+    .activity-content li {
+      margin-bottom: 10px;
+    }
+
+    /* =============================================
+       BIBLIOGRAPHY
+    ============================================= */
+    .bibliography-item {
+      border-left: 4px solid var(--yellow);
+      padding-left: 20px;
+      margin-bottom: 30px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--dark-grey);
+    }
+
+    .bibliography-item:last-child {
+      border-bottom: none;
+    }
+
+    .bibliography-author {
+      color: var(--yellow);
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .bibliography-title {
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
+    .bibliography-description {
+      color: #CCC;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    .footer {
+      border-top: var(--border);
+      padding: 60px 40px;
+      text-align: center;
+      background-color: var(--grey);
+    }
+
+    .footer-text {
+      color: #999;
+      margin-bottom: 20px;
+    }
+
+    .footer-credit {
+      font-size: 12px;
+      color: #666;
+    }
+
+    /* =============================================
+       UTILITIES
+    ============================================= */
+    .highlight-red { color: var(--red); }
+    .highlight-yellow { color: var(--yellow); }
+
+    .line-height-tight { line-height: 1.2; }
+    .line-height-normal { line-height: 1.5; }
+    .line-height-loose { line-height: 1.8; }
+
+    .opacity-50 { opacity: 0.5; }
+    .opacity-70 { opacity: 0.7; }
+
+    .transition { transition: all 0.3s ease; }
+
+    /* =============================================
+       INTERACTIVE
+    ============================================= */
+    a {
+      color: var(--yellow);
+      text-decoration: none;
+      border-bottom: 1px solid var(--yellow);
+      transition: all 0.3s ease;
+    }
+
+    a:hover {
+      color: var(--red);
+      border-bottom-color: var(--red);
+    }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 1024px) {
+      .block-title {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+      }
+
+      .block-number {
+        font-size: 60px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        min-height: auto;
+        padding: 60px 20px;
+      }
+
+      .block {
+        padding: 60px 20px;
+      }
+
+      .card {
+        padding: 30px;
+      }
+
+      .grid {
+        gap: 20px;
+      }
+
+      .divider {
+        margin: 40px 0;
+      }
+
+      .hero-meta {
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =============================================
+       HERO SECTION
+  ============================================= -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-subtitle">Laboratorio Pensamiento Audiovisual</p>
+      <h1 class="display-xl">COMPOSICIÓN VISUAL</h1>
+      <p class="hero-description">
+        Cómo el orden y el equilibrio en la imagen guían la emoción del espectador.
+        De la regla de tercios al espacio negativo: las herramientas fundamentales para contar historias con la cámara.
+      </p>
+      <a href="encuadre_compositor.html" class="hero-cta">
+        <span>Abrir Encuadre Compositor</span>
+        <span class="hero-cta-icon">&#10140;</span>
+      </a>
+      <div class="hero-meta">
+        <div class="meta-item">
+          <span class="meta-value">180</span>
+          <span class="meta-label">Minutos</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-value">6</span>
+          <span class="meta-label">Bloques</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-value">5</span>
+          <span class="meta-label">Referencias</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       REFERENCIAS BIBLIOGRÁFICAS
+  ============================================= -->
+  <section class="block">
+    <div class="container-sm">
+      <h2 class="display-md margin-bottom-lg">Referencias Bibliográficas</h2>
+      <p class="text-lg margin-bottom-lg">
+        Estos autores son los <strong>pilares fundamentales</strong> para entender no solo dónde poner la cámara,
+        sino por qué ponerla ahí. Cada uno aporta una perspectiva teórica esencial que sustenta las decisiones compositivas en cine.
+      </p>
+
+      <div class="bibliography-item">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+          <div>
+            <div class="bibliography-author">Jacques Aumont</div>
+            <div class="bibliography-title">"La imagen" (The Image)</div>
+            <div class="bibliography-description">
+              Imprescindible para entender el papel del <strong>ojo y el cerebro frente a la imagen</strong>.
+              Aumont analiza cómo leemos visualmente un cuadro o un fotograma, cómo el cerebro reconoce patrones,
+              figura-fondo, y cómo los movimientos oculares siguen reglas que predatan incluso a la regla de tercios.
+              Este libro es la base científica para entender por qué ciertos encuadres funcionan mejor que otros.
+            </div>
+          </div>
+          <a href="la-imagen-aumont1.pdf" download style="display: inline-flex; align-items: center; gap: 8px; background-color: var(--red); color: var(--white); padding: 12px 20px; border-radius: 0; white-space: nowrap; font-weight: bold; text-decoration: none; border: none; cursor: pointer; transition: all 0.3s ease;">
+            📥 PDF
+          </a>
+        </div>
+      </div>
+
+      <div class="bibliography-item">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+          <div>
+            <div class="bibliography-author">Rudolf Arnheim</div>
+            <div class="bibliography-title">"Arte y percepción visual" (Art and Visual Perception)</div>
+            <div class="bibliography-description">
+              El texto definitivo sobre la <strong>psicología de la Gestalt aplicada a las artes visuales</strong>.
+              Arnheim explica con rigor científico conceptos como balance, peso visual, líneas de fuerza,
+              simetría y asimetría. Entiender Gestalt es entender cómo el espectador organiza mentalmente los elementos
+              en la pantalla, incluso sin estar consciente de ello.
+            </div>
+          </div>
+          <a href="Arte_y_Percepcion_Visual_ARNHEIM.pdf" download style="display: inline-flex; align-items: center; gap: 8px; background-color: var(--red); color: var(--white); padding: 12px 20px; border-radius: 0; white-space: nowrap; font-weight: bold; text-decoration: none; border: none; cursor: pointer; transition: all 0.3s ease;">
+            📥 PDF
+          </a>
+        </div>
+      </div>
+
+      <div class="bibliography-item">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+          <div>
+            <div class="bibliography-author">Gustavo Mercado</div>
+            <div class="bibliography-title">"The Filmmaker's Eye: Perspective, Composition, and Design"</div>
+            <div class="bibliography-description">
+              Excelente para ver la teoría <strong>aplicada a casos reales de cine</strong>. Mercado desglosa la composición
+              de planos icónicos de directores como Kurosawa, Tarkovsky y Fincher, mostrando cómo cada decisión de encuadre
+              sirve a la narrativa. Es el puente entre la teoría pura y el cine de verdad.
+            </div>
+          </div>
+          <a href="025893542.pdf" download style="display: inline-flex; align-items: center; gap: 8px; background-color: var(--red); color: var(--white); padding: 12px 20px; border-radius: 0; white-space: nowrap; font-weight: bold; text-decoration: none; border: none; cursor: pointer; transition: all 0.3s ease;">
+            📥 PDF
+          </a>
+        </div>
+      </div>
+
+      <div class="bibliography-item">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+          <div>
+            <div class="bibliography-author">Daniel Arijon</div>
+            <div class="bibliography-title">"Gramática de los lenguajes audiovisuales"</div>
+            <div class="bibliography-description">
+              Un <strong>manual técnico clásico</strong> sobre la organización del espacio y el movimiento dentro del encuadre.
+              Arijon desarrolla un "alfabeto visual" que permite codificar las decisiones compositivas. Es particularmente útil
+              para entender cómo el montaje relaciona encuadres y cómo la composición prepara los cortes.
+            </div>
+          </div>
+          <a href="160335967-Grammar-of-the-Film-Language.pdf" download style="display: inline-flex; align-items: center; gap: 8px; background-color: var(--red); color: var(--white); padding: 12px 20px; border-radius: 0; white-space: nowrap; font-weight: bold; text-decoration: none; border: none; cursor: pointer; transition: all 0.3s ease;">
+            📥 PDF
+          </a>
+        </div>
+      </div>
+
+      <div class="bibliography-item">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+          <div>
+            <div class="bibliography-author">Joseph V. Mascelli</div>
+            <div class="bibliography-title">"The Five C's of Cinematography" (1965)</div>
+            <div class="bibliography-description">
+              Aunque es antiguo, sus capítulos sobre <strong>Composition son la base de la narrativa clásica de Hollywood</strong>.
+              Mascelli codificó principios visuales que siguen siendo válidos hoy. Si Arnheim explica el por qué,
+              Mascelli explica el cómo de forma práctica y directa.
+            </div>
+          </div>
+          <a href="834349677-The-Five-C-S-Of-Cinematograjphy-PDF.pdf" download style="display: inline-flex; align-items: center; gap: 8px; background-color: var(--red); color: var(--white); padding: 12px 20px; border-radius: 0; white-space: nowrap; font-weight: bold; text-decoration: none; border: none; cursor: pointer; transition: all 0.3s ease;">
+            📥 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider-red"></div>
+
+  <!-- =============================================
+       BLOQUE 1: EL ORDEN EN EL CAOS
+  ============================================= -->
+  <section class="block block-dark">
+    <div class="container">
+      <div class="block-title">
+        <span class="block-number">01</span>
+        <div class="block-heading">
+          <span class="block-time">0 - 30 minutos</span>
+          <h2 class="block-name">El Orden en el Caos</h2>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h3 class="display-sm text-yellow margin-bottom-md">Tema Central</h3>
+          <p class="text-lg margin-bottom-lg">
+            <strong>La Regla de Tercios y Puntos de Interés</strong>
+          </p>
+          <p class="text-md line-height-loose margin-bottom-lg">
+            La Regla de Tercios es la forma más accesible de ordenar visualmente una imagen.
+            Divide el encuadre en nueve secciones iguales (mediante dos líneas horizontales y dos verticales),
+            creando cuatro <strong>puntos de interés</strong> en las intersecciones. El ojo humano busca naturalmente
+            estos puntos, no el centro de la pantalla.
+          </p>
+        </div>
+
+        <div class="card">
+          <h4 class="card-title">¿Por qué funciona?</h4>
+          <div class="card-content">
+            <p>
+              La Regla de Tercios no es arbitraria. Proviene de la <strong>proporción áurea</strong>,
+              una relación matemática (1.618:1) que aparece en la naturaleza y que el cerebro humano
+              reconoce como armoniosa. Los puntos de intersección de las terceras partes están cercanos
+              a dónde naturalmente el ojo busca información.
+            </p>
+            <p>
+              Cuando colocas el elemento importante <strong>fuera del centro pero dentro de un punto de interés</strong>,
+              el ojo lo encuentra inmediatamente, pero la composición no se siente "perfecta" o aburrida.
+              Hay tensión, dinamismo, vida.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider margin-top-lg margin-bottom-lg"></div>
+
+      <h3 class="display-sm text-yellow margin-bottom-md">Explicación Extensiva</h3>
+
+      <div class="concept-highlight">
+        <strong>Origen histórico:</strong> La Regla de Tercios codifica lo que pintores del Renacimiento
+        descubrieron empíricamente. No es que sea matemáticamente perfecta, sino que refleja cómo el ojo
+        humano busca equilibrio visual. Los fotógrafos del siglo XIX la popularizaron como regla sistemática.
+      </div>
+
+      <h4 class="display-sm text-yellow margin-bottom-md margin-top-lg">Los Cuatro Puntos de Poder</h4>
+
+      <ul class="concept-list margin-bottom-lg">
+        <li>
+          <strong>Punto superior-izquierdo:</strong> Punto de entrada natural. El ojo occidental lee de izquierda a derecha,
+          por lo que este punto es donde el espectador "entra" a la imagen. Ideal para el protagonista que inicia la acción.
+        </li>
+        <li>
+          <strong>Punto superior-derecho:</strong> Punto de destino o resolución. Como culminación de la lectura izquierda-derecha,
+          aquí se coloca lo que el espectador debe percibir como "importante" o "final". Excelente para antagonistas o consecuencias.
+        </li>
+        <li>
+          <strong>Punto inferior-izquierdo:</strong> Punto de peso emocional o cimiento. Menos dinámico que los superiores,
+          pero efectivo para elementos que anclan la composición o representan verdades fundamentales.
+        </li>
+        <li>
+          <strong>Punto inferior-derecho:</strong> Punto de cierre visual. Complementa el superior-izquierdo.
+          Crea una diagonal de fuerza que mantiene el ojo dentro del encuadre.
+        </li>
+      </ul>
+
+      <h4 class="display-sm text-yellow margin-bottom-md margin-top-lg">Cómo Aplicar la Regla en Cine</h4>
+
+      <div class="card card-dark margin-bottom-lg">
+        <h5 class="card-title">Práctica Compositiva</h5>
+        <div class="card-content">
+          <p>
+            <strong>En diálogos de dos personajes:</strong> Coloca un actor en el punto superior-izquierdo
+            y el otro en el superior-derecho, con espacio entre ellos. Esto crea tensión visual sin necesidad
+            de expresiones fuertes. La distancia es emocional.
+          </p>
+          <p>
+            <strong>En planos de acción:</strong> Si un personaje corre de izquierda a derecha,
+            deja espacio negativo delante de él (dirección de movimiento). Esto permite al espectador
+            "acompañar" mentalmente el movimiento.
+          </p>
+          <p>
+            <strong>En establecimientos (wide shots):</strong> La línea del horizonte debe estar en uno de los
+            terceros horizontales, nunca en el medio. Si el cielo es importante, colócalo en el tercio superior.
+            Si la tierra es importante, en el inferior.
+          </p>
+          <p>
+            <strong>Con elementos arquitectónicos:</strong> Las líneas de edificios, caminos, ríos deben seguir
+            o cruzar las líneas de los tercios, no bisectar el encuadre.
+          </p>
+        </div>
+      </div>
+
+      <div class="activity">
+        <div class="activity-title">Actividad: Identificación de Puntos de Interés (10 minutos)</div>
+        <div class="activity-content">
+          <p>Se proyectarán 5 fotogramas de películas famosas, 10 segundos cada uno:</p>
+          <ol>
+            <li><strong>Fotograma 1:</strong> Un plano medio de un actor hablando (ej. Casablanca, fotograma icónico de Bogart)</li>
+            <li><strong>Fotograma 2:</strong> Un wide shot del horizonte (ej. El Bueno, el Malo y el Feo, Sergio Leone)</li>
+            <li><strong>Fotograma 3:</strong> Un plano de acción con movimiento (ej. Interestelar, nave en el espacio)</li>
+            <li><strong>Fotograma 4:</strong> Un plano de dos personajes (ej. Titanic, la escena de la proa)</li>
+            <li><strong>Fotograma 5:</strong> Un detalle con fondo desenfocado (ej. La Dolce Vita, Fellini)</li>
+          </ol>
+          <p style="margin-top: 20px;">
+            <strong>Tarea de estudiantes:</strong> Para cada fotograma, identificar mentalmente dónde estarían
+            los puntos de interés y notar dónde está realmente el elemento principal.
+            ¿Coincide con los puntos de tercios? ¿Por qué el director eligió esa posición?
+          </p>
+        </div>
+      </div>
+
+      <div class="concept-highlight margin-top-lg">
+        <strong>Clave pedagógica:</strong> No se trata de que la Regla de Tercios sea "correcta" siempre,
+        sino de entender que es un lenguaje. Cuando la rompes, el espectador lo siente.
+        Primero domina la regla, luego rómpela con propósito.
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       BLOQUE 2: EL SILENCIO VISUAL
+  ============================================= -->
+  <section class="block">
+    <div class="container">
+      <div class="block-title">
+        <span class="block-number">02</span>
+        <div class="block-heading">
+          <span class="block-time">30 - 50 minutos</span>
+          <h2 class="block-name">El Silencio Visual</h2>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h3 class="display-sm text-yellow margin-bottom-md">Tema Central</h3>
+          <p class="text-lg margin-bottom-lg">
+            <strong>Espacio Negativo (Negative Space)</strong>
+          </p>
+          <p class="text-md line-height-loose margin-bottom-lg">
+            El espacio negativo es el "aire" alrededor del elemento principal.
+            No es decoración, es <strong>narrativa visual</strong>. El vacío genera emoción: soledad, libertad,
+            vulnerabilidad, poder. Cómo usamos ese vacío cuenta historias sin palabras.
+          </p>
+        </div>
+
+        <div class="card">
+          <h4 class="card-title">La Paradoja del Vacío</h4>
+          <div class="card-content">
+            <p>
+              Muchos cineastas inexpertos llenan todo el encuadre con elementos. Temen el vacío.
+              Pero <strong>menos es más</strong>. Un personaje solo en una habitación vacía es infinitamente
+              más dramático que rodeado de detalles. El espacio negativo amplifica la emoción del positivo.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider margin-top-lg margin-bottom-lg"></div>
+
+      <h3 class="display-sm text-yellow margin-bottom-md">Explicación Extensiva</h3>
+
+      <p class="text-lg margin-bottom-lg">
+        En diseño gráfico, el espacio negativo (white space) es fundamental. Lo mismo ocurre en cinematografía.
+        Pero aquí el "espacio negativo" no es literalmente blanco; es el aire, el vacío, la ausencia.
+      </p>
+
+      <h4 class="display-sm text-yellow margin-bottom-md margin-top-lg">Emociones Que Transmite el Espacio Negativo</h4>
+
+      <ul class="concept-list margin-bottom-lg">
+        <li>
+          <strong>Soledad:</strong> Un personaje pequeño en una habitación grande y vacía.
+          El encuadre lo abruma. El espectador siente su aislamiento. Ej: Ex Machina (Alex Garland),
+          la casa de Ava rodeada de vacío arquitectónico.
+        </li>
+        <li>
+          <strong>Libertad:</strong> Un personaje en la cima de una montaña, rodeado de cielo y horizonte.
+          El espacio respira. El espectador siente expansión emocional. Ej: Mi vecino Totoro, los niños en el bosque.
+        </li>
+        <li>
+          <strong>Poder:</strong> Un líder o antagonista en el centro, rodeado de vacío.
+          El espacio se rinde ante él. No hay competencia visual, solo su presencia. Ej: Dr. Strangelove
+          (Kubrick), General Ripper en su oficina.
+        </li>
+        <li>
+          <strong>Vulnerabilidad:</strong> Un personaje pequeño en un espacio amenazante y vacío.
+          Sin dónde esconderse. Ej: 2001: Una odisea del espacio, los astronautas en la vastedad.
+        </li>
+        <li>
+          <strong>Anticipación:</strong> Un personaje mirando hacia el vacío. El espectador proyecta
+          lo que virá. El encuadre espera. Ej: No Country for Old Men, el sheriff mirando hacia la nada.
+        </li>
+      </ul>
+
+      <h4 class="display-sm text-yellow margin-bottom-md margin-top-lg">Herramientas Técnicas: Headroom y Noseroom</h4>
+
+      <div class="card card-dark margin-bottom-lg">
+        <h5 class="card-title">Términos Clave</h5>
+        <div class="card-content">
+          <p>
+            <strong>Headroom:</strong> El espacio entre la cabeza del personaje y el borde superior del encuadre.
+            <br>• Mucho headroom = vulnerabilidad, el personaje está aplastado por la situación
+            <br>• Poco headroom = confianza, el personaje "toca el techo", es fuerte
+            <br>• Sin headroom = sofocación, claustrofobia
+          </p>
+          <p style="margin-top: 15px;">
+            <strong>Noseroom (look room):</strong> El espacio en la dirección hacia la que mira el personaje.
+            <br>• Mucho noseroom = el espectador anticipa algo en esa dirección
+            <br>• Poco noseroom = claustrofobia visual, al personaje "se le acaba el espacio"
+            <br>• Noseroom invertido (mirada hacia la pared) = coacción, el personaje está acorralado
+          </p>
+        </div>
+      </div>
+
+      <h4 class="display-sm text-yellow margin-bottom-md margin-top-lg">Ejemplos de Dirección de Mirada</h4>
+
+      <div class="concept-highlight">
+        <strong>Mr. Robot (Season 1):</strong> Sam Esmail usa headroom negativo (cabeza pegada al techo)
+        cuando los personajes están bajo estrés, y headroom generoso cuando están reflexionando.
+        Es una herramienta psicológica pura.
+      </div>
+
+      <div class="concept-highlight">
+        <strong>The Grand Budapest Hotel (Wes Anderson):</strong> Aunque Anderson es conocido por simetría,
+        también usa espacio negativo asimétrico en escenas tensas. El personaje de Gustave,
+        rodeado de vacío, se vuelve infinitamente más frágil.
+      </div>
+
+      <div class="activity">
+        <div class="activity-title">Análisis: Espacio Negativo en Acción (15 minutos)</div>
+        <div class="activity-content">
+          <p>
+            Mostrar una secuencia de 2 minutos de una película que usa espacio negativo como herramienta narrativa.
+            Recomendado: <strong>Mr. Robot</strong> (Season 1, Ep. 1), donde Elliot se sienta solo en su habitación.
+          </p>
+          <p style="margin-top: 15px;">
+            <strong>Preguntas para la clase:</strong>
+          </p>
+          <ol>
+            <li>¿Dónde está colocado Elliot en el encuadre? ¿Hay mucho o poco headroom?</li>
+            <li>¿Cómo cambia el espacio negativo según su estado emocional en la secuencia?</li>
+            <li>¿Qué emoción crea ese vacío? ¿Cómo te sentirías si la habitación estuviera llena de cosas?</li>
+            <li>Si fuera un plano simétrico y centrado, ¿tendría el mismo impacto?</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="concept-highlight margin-top-lg">
+        <strong>Lección clave:</strong> Antes de llenar un encuadre, pregúntate: ¿qué emoción quiero que sienta el espectador?
+        Si es vacío, crea vacío. Si es caos, entonces sí llena la pantalla. La composición sirve a la emoción, no al revés.
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       BLOQUE 3: ESTÁTICA VS DINÁMICA
+  ============================================= -->
+  <section class="block block-dark">
+    <div class="container">
+      <div class="block-title">
+        <span class="block-number">03</span>
+        <div class="block-heading">
+          <span class="block-time">50 - 80 minutos</span>
+          <h2 class="block-name">Estática vs Dinámica</h2>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h3 class="display-sm text-yellow margin-bottom-md">Tema Central</h3>
+          <p class="text-lg margin-bottom-lg">
+            <strong>Balance Visual (Simetría vs Asimetría)</strong>
+          </p>
+          <p class="text-md line-height-loose margin-bottom-lg">
+            El equilibrio visual no es matemático. Es psicológico. Una imagen simétrica se siente "perfecta",
+            "divina", a menudo inquietante. Una imagen asimétrica se siente "real", dinámica, a veces tensa.
+            Entender el peso visual de cada elemento es saber cómo manipular las emociones del espectador.
+          </p>
+        </div>
+
+        <div class="card">
+          <h4 class="card-title">El Peso Visual</h4>
+          <div class="card-content">
+            <p>
+              No todos los elementos en la pantalla pesan igual. <strong>El color, el tamaño, la forma,
+              la iluminación</strong> crean "peso". Un objeto rojo pequeño puede pesar más que un objeto
+              gris grande. Esto es lo que Arnheim llama "fuerzas" en la composición.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider margin-top-lg margin-bottom-lg"></div>
+
+      <h3 class="display-sm text-yellow margin-bottom-md">Explicación Extensiva</h3>
+
+      <h4 class="display-sm text-yellow margin-bottom-md margin-top-lg">Simetría: Orden, Asimetría: Vida</h4>
+
+      <div class="grid-2 margin-bottom-lg">
+        <div>
+          <div class="card">
+            <h5 class="card-title text-yellow">SIMETRÍA</h5>
+            <div class="card-content">
+              <p><strong>Emoción:</strong> Perfección, estabilidad, poder divino, artificialidad.</p>
+              <p><strong>Uso narrativo:</strong> Para mostrar orden totalitario, arquitectura divina, o mentes obsesivas con el control.</p>
+              <p><strong>Ejemplos:</strong>
+              <br>• 2001: Una odisea del espacio (Kubrick): monolito simétrico
+              <br>• The Shining: pasillos del Overlook Hotel
+              <br>• Moonlight: simetría para representar identidad fragmentada
+              </p>
+              <p style="margin-top: 15px;"><strong>Riesgo:</strong> Puede sentirse "muerta" o sofocante. Usa la simetría cuando eso es exactamente lo que quieres transmitir.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h5 class="card-title text-yellow">ASIMETRÍA</h5>
+            <div class="card-content">
+              <p><strong>Emoción:</strong> Dinamismo, realidad, tensión, movimiento.</p>
+              <p><strong>Uso narrativo:</strong> La mayoría de situaciones. Cuando quieres que el espectador sienta que algo está sucediendo.</p>
+              <p><strong>Ejemplos:</strong>
+              <br>• Ciudadano Kane: composición desequilibrada crea inestabilidad emocional
+              <br>• La Joven Ahorcada: tensión mediante distribución desigual
+              <br>• Dardenne Bros.: asimetría como realismo documental
+              </p>
+              <p style="margin-top: 15px;"><strong>Ventaja:</strong> El ojo busca constantemente reequilibrio, mantiene la atención.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h4 class="display-sm text-yellow margin-bottom-md margin-top-lg">Las Fuerzas de Arnheim: Peso Visual</h4>
+
+      <p class="text-lg margin-bottom-md">
+        Rudolf Arnheim identificó que en una composición, ciertos elementos tienen más "peso" que otros:
+      </p>
+
+      <ul class="concept-list margin-bottom-lg">
+        <li>
+          <strong>Tamaño:</strong> Objetos grandes pesan más. Pero esto es relativo. Un objeto pequeño
+          en un gran espacio puede parecer más pesado porque destaca.
+        </li>
+        <li>
+          <strong>Color:</strong> Colores saturados y cálidos (rojo, amarillo) pesan más que colores fríos o desaturados.
+          Un punto rojo en un fondo gris domina la composición.
+        </li>
+        <li>
+          <strong>Posición:</strong> Los bordes del encuadre pesan más que el centro. Un objeto cerca del borde
+          parece luchar contra la composición, creando tensión.
+        </li>
+        <li>
+          <strong>Luminosidad:</strong> Áreas brillantes pesan más. Atraen el ojo. Un personaje en luz en un fondo oscuro
+          pesa más, aunque sea más pequeño.
+        </li>
+        <li>
+          <strong>Contraste:</strong> Alto contraste = alto peso. Un objeto con contorno nítido pesa más
+          que uno difuso, incluso si son del mismo tamaño.
+        </li>
+        <li>
+          <strong>Movimiento:</strong> Lo que se mueve pesa más. Atrapa la atención. (Esto será más relevante en el próximo bloque sobre líneas de fuerza.)
+        </li>
+      </ul>
+
+      <h4 class="display-sm text-yellow margin-bottom-md margin-top-lg">Equilibrio No Es Simetría</h4>
+
+      <div class="concept-highlight">
+        En una imagen desequilibrada <strong>intencionalmente</strong>, el espectador siente tensión.
+        El cerebro busca mentalmente rebalancear la composición. Esto mantiene la atención activa.
+        Es por eso que una composición con "un lado pesado" es más interesante que una perfectamente simétrica.
+      </div>
+
+      <div class="card card-dark margin-top-lg margin-bottom-lg">
+        <h5 class="card-title">Ejemplo: Ciudadano Kane</h5>
+        <div class="card-content">
+          <p>
+            En muchos planos de Ciudadano Kane, Orson Welles coloca a Kane en una esquina del encuadre,
+            a menudo en sombra, mientras todo lo demás (la habitación, objetos, otras personas) ocupa
+            el espacio opuesto. Esta <strong>asimetría agresiva</strong> refleja cómo Kane domina pero
+            no controla, cómo es poderoso pero aislado. Si los planos fueran simétricos, perderíamos esa psicología.
+          </p>
+        </div>
+      </div>
+
+      <h4 class="display-sm text-yellow margin-bottom-md margin-top-lg">Práctica: Reequilibrio Mental</h4>
+
+      <p class="text-lg margin-bottom-md">
+        Cuando ves una imagen desequilibrada, tu cerebro automáticamente "la reequilibra" mentalmente.
+        Esto es involuntario. El espectador siente la tensión sin saber por qué. Es pura psicología visual.
+      </p>
+
+      <div class="activity">
+        <div class="activity-title">Ejercicio: Análisis de Peso Visual (15 minutos)</div>
+        <div class="activity-content">
+          <p>
+            Se mostrarán 4 fotogramas (uno a la vez) sin identificación. Para cada uno:
+          </p>
+          <ol>
+            <li><strong>Identifica los "pesos" visuales:</strong> ¿Dónde hay color? ¿Luz? ¿Contraste?</li>
+            <li><strong>Dibuja mentalmente líneas de equilibrio:</strong> ¿Está equilibrada la composición?</li>
+            <li><strong>Nombra la emoción:</strong> ¿Estática y tranquila? ¿Dinámica y tensa?</li>
+            <li><strong>Justifica:</strong> ¿Por qué el director eligió este balance?</li>
+          </ol>
+          <p style="margin-top: 15px;">
+            <strong>Fotogramas sugeridos:</strong>
+            <br>• Un plano simétrico perfecto (ej. The Grand Budapest Hotel)
+            <br>• Un plano fuertemente asimétrico (ej. Ciudadano Kane)
+            <br>• Un plano con equilibrio diagonal
+            <br>• Un plano con peso de color (rojo contra tonos neutros)
+          </p>
+        </div>
+      </div>
+
+      <div class="concept-highlight margin-top-lg">
+        <strong>Principio fundamental:</strong> El equilibrio es una herramienta narrativa.
+        La simetría cuenta historias de control, perfección o alienación.
+        La asimetría cuenta historias de cambio, conflicto y vida real. Elige según tu historia.
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       BREAK
+  ============================================= -->
+  <section class="block">
+    <div class="container-sm text-center">
+      <h3 class="display-md text-red margin-bottom-md">DESCANSO</h3>
+      <p class="text-lg">10 minutos para recargar</p>
+    </div>
+  </section>
+
+  <!-- =============================================
+       BLOQUE 4: LOS RAÍLES DEL OJO
+  ============================================= -->
+  <section class="block block-dark">
+    <div class="container">
+      <div class="block-title">
+        <span class="block-number">04</span>
+        <div class="block-heading">
+          <span class="block-time">90 - 120 minutos</span>
+          <h2 class="block-name">Los Raíles del Ojo</h2>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h3 class="display-sm text-yellow margin-bottom-md">Tema Central</h3>
+          <p class="text-lg margin-bottom-lg">
+            <strong>Líneas de Fuerza y Dirección de Lectura</strong>
+          </p>
+          <p class="text-md line-height-loose margin-bottom-lg">
+            Las líneas—visibles o invisibles—guían el ojo del espectador por la imagen.
+            Diagonales crean movimiento. Horizontales sugieren calma. Verticales comunican fuerza.
+            Las miradas de los personajes crean líneas invisibles que el espectador sigue obligatoriamente.
+          </p>
+        </div>
+
+        <div class="card">
+          <h4 class="card-title">El Ojo Sigue Líneas</h4>
+          <div class="card-content">
+            <p>
+              El ojo humano es perezoso. Busca el camino más fácil a través de una imagen.
+              Las líneas —reales o imaginarias— son ese camino. Un director que domina las líneas
+              de fuerza controla completamente cómo el espectador "lee" su imagen.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider margin-top-lg margin-bottom-lg"></div>
+
+      <h3 class="display-sm text-yellow margin-bottom-md">Explicación Extensiva</h3>
+
+      <h4 class="display-sm text-yellow margin-bottom-md margin-top-lg">Las Tres Direcciones Fundamentales</h4>
+
+      <div class="grid-3 margin-bottom-lg">
+        <div class="card">
+          <h5 class="card-title text-yellow">Líneas Horizontales</h5>
+          <div class="card-content">
+            <p><strong>Emoción:</strong> Calma, paz, estabilidad, horizonte seguro.</p>
+            <p><strong>Velocidad visual:</strong> Lenta. El ojo se relaja.</p>
+            <p><strong>Ejemplo:</strong> Un horizonte plano crea sensación de seguridad. Los personajes parecen estables.</p>
+            <p style="margin-top: 15px;"><strong>En práctica:</strong> Usa horizontales para escenas de reflexión, paz, o establecimiento de normalidad.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h5 class="card-title text-yellow">Líneas Verticales</h5>
+          <div class="card-content">
+            <p><strong>Emoción:</strong> Fuerza, rigidez, autoridad, tensión.</p>
+            <p><strong>Velocidad visual:</strong> Media. El ojo sube y baja.</p>
+            <p><strong>Ejemplo:</strong> Un personaje de pie contra una pared vertical parece más fuerte que uno acostado.</p>
+            <p style="margin-top: 15px;"><strong>En práctica:</strong> Columnas de un edificio, personajes de pie creando verticalidad, comunicaran fuerza.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h5 class="card-title text-yellow">Líneas Diagonales</h5>
+          <div class="card-content">
+            <p><strong>Emoción:</strong> Movimiento, energía, inestabilidad, dinamismo.</p>
+            <p><strong>Velocidad visual:</strong> Rápida. El ojo "viaja" por la diagonal.</p>
+            <p><strong>Ejemplo:</strong> Una escalera diagonal o un personaje corriendo en diagonal crea urgencia.</p>
+            <p style="margin-top: 15px;"><strong>En práctica:</strong> Diagonales para acción, tensión, cambio. Son las líneas más dinámicas.</p>
+          </div>
+        </div>
+      </div>
+
+      <h4 class="display-sm text-yellow margin-bottom-md margin-top-lg">Las Diagonales Específicas</h4>
+
+      <div class="concept-highlight">
+        <strong>Diagonal ascendente (abajo-izquierda a arriba-derecha):</strong>
+        Crea ascensión, esperanza, victoria. El ojo "sube". Es positiva emocionalmente.
+      </div>
+
+      <div class="concept-highlight">
+        <strong>Diagonal descendente (arriba-izquierda a abajo-derecha):</strong>
+        Crea caída, derrota, problema. El ojo "baja". Es negativa emocionalmente. Esto refleja cómo leemos.
+      </div>
+
+      <h4 class="display-sm text-yellow margin-bottom-md margin-top-lg">Líneas Invisibles: Las Miradas</h4>
+
+      <p class="text-lg margin-bottom-md">
+        Las líneas no solo son físicas. Las <strong>miradas de los personajes</strong> crean líneas invisibles
+        que el espectador sigue automáticamente. Si dos personajes se miran, el espectador "sigue" la línea imaginaria
+        entre sus ojos. Esto es poder puro: puedes dirigir la atención del espectador sin que se dé cuenta.
+      </p>
+
+      <ul class="concept-list margin-bottom-lg">
+        <li>
+          <strong>Mirada del personaje A hacia personaje B:</strong> Crea una línea invisible.
+          El espectador sigue esa línea y se enfoca en B. Si quieres que el espectador note B,
+          simplemente haz que A lo mire.
+        </li>
+        <li>
+          <strong>Mirada hacia el fuera-de-campo:</strong> El espectador curiosamente mira "hacia dónde está mirando"
+          el personaje, aunque no vea nada. Crea anticipación. ¿Qué hay afuera?
+        </li>
+        <li>
+          <strong>Mirada directa a cámara:</strong> Rompe la ilusión cinematográfica. El personaje mira al espectador.
+          Es un dispositivo poderoso pero debe usarse con propósito. (Ej: Ferris Bueller's Day Off, Breaking the Fourth Wall)
+        </li>
+        <li>
+          <strong>Miradas que no se encuentran:</strong> Dos personajes que no se miran crean tensión.
+          Las líneas de mirada no convergen. El espectador siente el desconexión.
+        </li>
+      </ul>
+
+      <div class="card card-dark margin-top-lg margin-bottom-lg">
+        <h5 class="card-title">Ejemplo: Montaje de Miradas en Dardos (2004)</h5>
+        <div class="card-content">
+          <p>
+            En la película de los hermanos Dardenne, cuando dos personajes están en conflicto,
+            a menudo no se miran directamente. Las líneas de mirada pasan al lado una de la otra.
+            Esto <strong>comunica ruptura emocional sin palabras</strong>. Si se miraran, el espectador
+            sentiría confrontación directa. Al no mirar, siente separación, alienación.
+          </p>
+        </div>
+      </div>
+
+      <h4 class="display-sm text-yellow margin-bottom-md margin-top-lg">Líneas Arquitectónicas y de Objeto</h4>
+
+      <p class="text-lg margin-bottom-md">
+        El entorno crea líneas. Paredes, caminos, ventanas, marcos, todo tiene líneas implícitas
+        que guían el ojo. Un director inteligente usa la arquitectura como composición.
+      </p>
+
+      <ul class="concept-list margin-bottom-lg">
+        <li>
+          <strong>Pasillos largos y rectos:</strong> Crean perspectiva que guía el ojo hacia el fondo.
+          Usados en thrillers para crear tensión (Ej: The Shining, el pasillo del Overlook).
+        </li>
+        <li>
+          <strong>Ventanas y marcos dentro del encuadre:</strong> Crean "cuadros dentro de cuadros",
+          guiando la atención a lugares específicos.
+        </li>
+        <li>
+          <strong>Líneas de objetos (cercas, vías de tren, ríos):</strong> Siguen las mismas reglas de diagonales.
+          Una vía de tren diagonal es más dinámica que una horizontal.
+        </li>
+      </ul>
+
+      <div class="activity">
+        <div class="activity-title">Ejercicio: Mapeo de Líneas de Fuerza (20 minutos)</div>
+        <div class="activity-content">
+          <p>Se mostrarán 3 escenas diferentes. Para cada una:</p>
+          <ol>
+            <li><strong>Identifica las líneas físicas:</strong> Arquitectura, objetos, horizonte</li>
+            <li><strong>Identifica las líneas invisibles:</strong> Miradas de personajes, dirección de movimiento</li>
+            <li><strong>Dibuja un mapa mental:</strong> Imagina flechas mostrando cómo el ojo se mueve por la imagen</li>
+            <li><strong>Analiza la emoción resultante:</strong> ¿Es dinámico? ¿Estático? ¿Tenso?</li>
+          </ol>
+          <p style="margin-top: 15px;">
+            <strong>Escenas sugeridas:</strong>
+            <br>• The Shining: pasillo del hotel (línea de perspectiva)
+            <br>• Mr. Robot: Elliot mirando hacia fuera de campo (línea de mirada)
+            <br>• Lawrence of Arabia: dunas y horizonte (diagonales naturales)
+          </p>
+        </div>
+      </div>
+
+      <div class="concept-highlight margin-top-lg">
+        <strong>Verdad fundamental:</strong> Los ojos del espectador van donde tú quieres que vayan.
+        No es magia; es ciencia. Domina las líneas de fuerza y controlas la atención completamente.
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       BLOQUE 5: ANÁLISIS DE CASO PRÁCTICO
+  ============================================= -->
+  <section class="block">
+    <div class="container">
+      <div class="block-title">
+        <span class="block-number">05</span>
+        <div class="block-heading">
+          <span class="block-time">120 - 150 minutos</span>
+          <h2 class="block-name">Análisis de Caso Práctico</h2>
+        </div>
+      </div>
+
+      <h3 class="display-sm text-yellow margin-bottom-md">Tema Central</h3>
+      <p class="text-lg margin-bottom-lg">
+        <strong>Integración de los tres temas: Regla de Tercios, Espacio Negativo, Balance Visual, Líneas de Fuerza</strong>
+      </p>
+
+      <div class="divider margin-top-lg margin-bottom-lg"></div>
+
+      <h4 class="display-sm text-yellow margin-bottom-md margin-top-lg">Dinámica de la Sesión</h4>
+
+      <p class="text-lg margin-bottom-lg">
+        Se reproducirá un fragmento de <strong>5 minutos</strong> de una película con composición extrema.
+        La selección debe ser una película donde cada fotograma es lección de composición.
+      </p>
+
+      <h4 class="display-sm text-yellow margin-bottom-md margin-top-lg">Opciones de Películas (Elige Una)</h4>
+
+      <div class="card margin-bottom-lg">
+        <h5 class="card-title text-yellow">Opción 1: Mr. Robot (Temporada 1, Escena de Elliot en Habitación)</h5>
+        <div class="card-content">
+          <p>
+            <strong>Por qué:</strong> Uso maestro del espacio negativo. Headroom variable según el estado psicológico.
+            Asimetría como reflejo de alienación. Líneas invisibles de mirada que crean soledad.
+          </p>
+          <p style="margin-top: 15px;">
+            <strong>Temas a analizar:</strong> Espacio negativo, headroom, asimetría como narrativa, miradas y sentimiento de aislamiento.
+          </p>
+        </div>
+      </div>
+
+      <div class="card margin-bottom-lg">
+        <h5 class="card-title text-yellow">Opción 2: The Grand Budapest Hotel (Escenas de Ordenamiento de Habitaciones)</h5>
+        <div class="card-content">
+          <p>
+            <strong>Por qué:</strong> Simetría perfecta que comunica obsesión y control. Cómo la simetría puede ser narrativa.
+            Uso de color y líneas de fuerza arquitectónicas. Regla de tercios incluso dentro de espacios simétricos.
+          </p>
+          <p style="margin-top: 15px;">
+            <strong>Temas a analizar:</strong> Simetría como narrativa, líneas arquitectónicas, color como peso visual, control obsesivo.
+          </p>
+        </div>
+      </div>
+
+      <div class="card margin-bottom-lg">
+        <h5 class="card-title text-yellow">Opción 3: Dardenne Bros. - Dos Días, Una Noche (Escena de Entrevista)</h5>
+        <div class="card-content">
+          <p>
+            <strong>Por qué:</strong> Composición asimétrica documentalista. Miradas que no convergen (tensión).
+            Espacio negativo realista. Balance visual que refleja dinámicas de poder.
+          </p>
+          <p style="margin-top: 15px;">
+            <strong>Temas a analizar:</strong> Asimetría realista, dinámicas de mirada, espacio negativo como "aire incómodo", balance desigual como verdad.
+          </p>
+        </div>
+      </div>
+
+      <h4 class="display-sm text-yellow margin-bottom-md margin-top-lg">Preguntas Guía para el Debate</h4>
+
+      <ul class="concept-list margin-bottom-lg">
+        <li>
+          <strong>Regla de Tercios:</strong> ¿Dónde están colocados los elementos principales?
+          ¿En los puntos de interés o fuera? ¿Por qué el director eligió esa posición?
+        </li>
+        <li>
+          <strong>Espacio Negativo:</strong> ¿Hay aire alrededor de los personajes?
+          ¿Qué emoción crea ese vacío? ¿Qué emoción perdería si la imagen estuviera llena?
+        </li>
+        <li>
+          <strong>Balance Visual:</strong> ¿La composición es simétrica o asimétrica?
+          ¿Qué emoción comunica ese balance o desequilibrio? ¿Refleja el estado mental del personaje?
+        </li>
+        <li>
+          <strong>Líneas de Fuerza:</strong> ¿Hay líneas visibles (arquitectura, horizonte)?
+          ¿Hay líneas invisibles (miradas)? ¿A dónde guían al espectador?
+        </li>
+        <li>
+          <strong>Narrativa visual:</strong> ¿Cómo ayuda la composición a contar lo que el guión no dice?
+          ¿Qué psicología se comunica solo a través de la imagen?
+        </li>
+      </ul>
+
+      <h4 class="display-sm text-yellow margin-bottom-md margin-top-lg">Debate: ¿Cómo Ayuda la Composición a Contar la Historia?</h4>
+
+      <div class="concept-highlight">
+        <strong>Pregunta central del debate:</strong> Si el actor fuera excelente pero el encuadre fuera mal compuesto,
+        ¿seguiría funcionando la escena? ¿Qué pierde la narrativa cuando la composición es descuidada?
+      </div>
+
+      <p class="text-lg margin-bottom-lg margin-top-lg">
+        El objetivo es que los estudiantes entiendan que <strong>la composición no es decoración</strong>,
+        es lenguaje. Cada decisión de encuadre cuenta parte de la historia. Un director que no domina composición
+        está contando historias a media voz.
+      </p>
+
+      <div class="card card-dark">
+        <h5 class="card-title">Nota para el Instructor</h5>
+        <div class="card-content">
+          <p>
+            No busques respuestas "correctas". Busca que los estudiantes <strong>justifiquen sus observaciones</strong>.
+            "Porque sí" no es respuesta. "Porque coloca al personaje en el tercio superior, lo que comunica vulnerabilidad
+            contra la sombra en el tercio inferior" es respuesta. Entrena el análisis, no la memorización.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       BLOQUE 6: TALLER DE RE-ENCUADRE
+  ============================================= -->
+  <section class="block block-dark">
+    <div class="container">
+      <div class="block-title">
+        <span class="block-number">06</span>
+        <div class="block-heading">
+          <span class="block-time">150 - 180 minutos</span>
+          <h2 class="block-name">Taller de Re-encuadre</h2>
+        </div>
+      </div>
+
+      <h3 class="display-sm text-yellow margin-bottom-md">Tema Central</h3>
+      <p class="text-lg margin-bottom-lg">
+        <strong>Aplicación Práctica: Cropping y Recomposición</strong>
+      </p>
+
+      <p class="text-lg margin-bottom-lg">
+        Los estudiantes reciben una imagen "caótica" o mal compuesta. Mediante recortes digitales (cropping),
+        generan tres versiones distintas que demuestren las tres formas de componer que hemos aprendido.
+        Esto es aplicación pura: tomar lo que hemos teorizado y hacerlo visual.
+      </p>
+
+      <div class="divider margin-top-lg margin-bottom-lg"></div>
+
+      <h3 class="display-sm text-yellow margin-bottom-md">Dinámica del Taller</h3>
+
+      <div class="grid-2 margin-bottom-lg">
+        <div>
+          <h4 class="card-title text-yellow">Fase 1: Distribución de Imágenes (5 min)</h4>
+          <p class="text-md line-height-loose">
+            Se entrega a cada estudiante (o grupo) una imagen digital "cruda" o mal compuesta.
+            La imagen debe ser lo suficientemente compleja para permitir múltiples interpretaciones,
+            pero clara en sujeto principal.
+          </p>
+        </div>
+        <div>
+          <h4 class="card-title text-yellow">Imágenes Sugeridas</h4>
+          <div class="text-md line-height-loose">
+            <p>• Una persona en una habitación llena de objetos (caótico)</p>
+            <p>• Un paisaje con múltiples elementos de interés</p>
+            <p>• Una escena callejera con varios personajes</p>
+            <p>• Un espacio arquitectónico neutral</p>
+          </div>
+        </div>
+      </div>
+
+      <h4 class="display-sm text-yellow margin-bottom-md margin-top-lg">Fase 2: Tres Recomposiciones (25 min)</h4>
+
+      <p class="text-lg margin-bottom-lg">
+        Cada estudiante debe crear <strong>tres versiones cropped</strong> de la misma imagen.
+        Cada versión responde a un principio distinto:
+      </p>
+
+      <div class="grid-3 margin-bottom-lg">
+        <div class="card card-dark">
+          <h5 class="card-title text-yellow">VERSIÓN 1</h5>
+          <p class="card-subtitle">Composición Balanceada</p>
+          <div class="card-content">
+            <p>
+              <strong>Objetivo:</strong> Crear una imagen que se sienta armoniosa y estable.
+            </p>
+            <p style="margin-top: 15px;">
+              <strong>Criterios:</strong>
+              <br>• Usa la Regla de Tercios
+              <br>• Simetría suave (no perfecta, pero reconocible)
+              <br>• Espacio negativo moderado
+              <br>• Líneas que guían suavemente el ojo
+            </p>
+            <p style="margin-top: 15px;">
+              <strong>Emoción esperada:</strong> Calma, orden, confianza. "Todo está bien."
+            </p>
+          </div>
+        </div>
+
+        <div class="card card-dark">
+          <h5 class="card-title text-yellow">VERSIÓN 2</h5>
+          <p class="card-subtitle">Tensión vía Espacio Negativo</p>
+          <div class="card-content">
+            <p>
+              <strong>Objetivo:</strong> Crear incomodidad, vulnerabilidad, soledad usando el vacío.
+            </p>
+            <p style="margin-top: 15px;">
+              <strong>Criterios:</strong>
+              <br>• Sujeto principal pequeño en el encuadre
+              <br>• Mucho espacio negativo alrededor
+              <br>• Headroom o noseroom exagerados
+              <br>• Fuerte contraste figura-fondo
+            </p>
+            <p style="margin-top: 15px;">
+              <strong>Emoción esperada:</strong> Soledad, vulnerabilidad, aislamiento. "Estoy solo."
+            </p>
+          </div>
+        </div>
+
+        <div class="card card-dark">
+          <h5 class="card-title text-yellow">VERSIÓN 3</h5>
+          <p class="card-subtitle">Dinamismo vía Líneas de Fuerza</p>
+          <div class="card-content">
+            <p>
+              <strong>Objetivo:</strong> Crear energía y movimiento mediante diagonales y desequilibrio.
+            </p>
+            <p style="margin-top: 15px;">
+              <strong>Criterios:</strong>
+              <br>• Composición diagonal (no centrada)
+              <br>• Asimetría agresiva
+              <br>• Líneas que se cruzan en la diagonal
+              <br>• Sujeto en posición de "poder" pero inestable
+            </p>
+            <p style="margin-top: 15px;">
+              <strong>Emoción esperada:</strong> Dinamismo, tensión, movimiento. "Algo está sucediendo."
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <h4 class="display-sm text-yellow margin-bottom-md margin-top-lg">Fase 3: Presentación y Análisis (20 min)</h4>
+
+      <p class="text-lg margin-bottom-lg">
+        Cada estudiante presenta sus tres versiones. Para cada una:
+      </p>
+
+      <ul class="concept-list margin-bottom-lg">
+        <li><strong>¿Qué cropping hiciste?</strong> Describe qué eliminaste y qué mantuviste.</li>
+        <li><strong>¿Qué principio aplicaste?</strong> ¿Tercios? ¿Espacio negativo? ¿Líneas de fuerza?</li>
+        <li><strong>¿Qué emoción transmite?</strong> ¿Cómo la imagen "cuenta" una emoción diferente según el encuadre?</li>
+        <li><strong>¿Qué guión escribirías para cada versión?</strong> Esto conecta composición con narrativa.</li>
+      </ul>
+
+      <div class="activity">
+        <div class="activity-title">Actividad de Cierre: Comparación</div>
+        <div class="activity-content">
+          <p>
+            Los tres crops de cada estudiante se muestran lado a lado. La clase observa cómo
+            <strong>la misma imagen cuenta tres historias diferentes</strong> solo mediante el encuadre.
+          </p>
+          <p style="margin-top: 15px;">
+            <strong>Pregunta de reflexión:</strong> "¿Cuál de las tres versiones es la 'correcta'?
+            ¿O depende de qué historia quieres contar?"
+          </p>
+          <p style="margin-top: 15px;">
+            <strong>Respuesta esperada:</strong> No hay versión "correcta". La composición es elección narrativa.
+            Dependiendo de la emoción que quieras que sienta el espectador, usas una herramienta u otra.
+          </p>
+        </div>
+      </div>
+
+      <div class="concept-highlight margin-top-lg margin-bottom-lg">
+        <strong>Verdad fundamental del taller:</strong> La composición no es ciencia; es arte informado por ciencia.
+        No hay reglas, solo herramientas. Y cada herramienta cuenta una emoción distinta.
+      </div>
+
+      <h4 class="display-sm text-yellow margin-bottom-md margin-top-lg">Fase 4: Conclusiones y Dudas (10 min)</h4>
+
+      <p class="text-lg margin-bottom-lg">
+        Sesión abierta para preguntas. Algunos temas típicos que emergen:
+      </p>
+
+      <ul class="concept-list margin-bottom-lg">
+        <li>
+          <strong>"¿Y si rompo todas las reglas?"</strong> Respuesta: Puedes. Pero el espectador lo sentirá.
+          Primero aprende qué espera el cerebro, luego sorprésalo intencionalmente.
+        </li>
+        <li>
+          <strong>"¿La composición importa si el actor es malo?"</strong> Respuesta: Sí. Composición salvará
+          una actuación mediocre. Mala composición destruirá una excelente actuación.
+        </li>
+        <li>
+          <strong>"¿Cuándo debo pensar en composición? ¿Antes o durante el rodaje?"</strong> Respuesta: Ambos.
+          Planifica en pre-producción (storyboards, shot lists), ajusta en set según lo que ves.
+        </li>
+        <li>
+          <strong>"¿Existe una composición universal o es cultural?"</strong> Respuesta: Universal (somos todos humanos),
+          pero con variaciones culturales en cómo interpretamos símbolos y colores. Pero la regla de tercios, balance,
+          líneas de fuerza funcionan en todas las culturas.
+        </li>
+      </ul>
+
+      <div class="card card-dark margin-top-lg">
+        <h5 class="card-title">Mensaje de Cierre</h5>
+        <div class="card-content">
+          <p>
+            "La composición es la diferencia entre <strong>mirar una pantalla</strong> y <strong>ser cautivado por una historia</strong>.
+            Cada decisión de encuadre es un acto de comunicación emocional. Ahora que entiendes las reglas,
+            puedes usarlas no para limitar tu visión, sino para liberarla. Porque cuando dominas las herramientas,
+            puedes olvidarte de ellas y simplemente contar historias bellas."
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       FOOTER
+  ============================================= -->
+  <footer class="footer">
+    <div class="container-sm">
+      <p class="footer-text">
+        <strong>Laboratorio de Pensamiento Audiovisual — Sesión 6: Composición Visual</strong>
+      </p>
+      <p class="footer-credit">
+        Basado en teorías de Jacques Aumont, Rudolf Arnheim, Gustavo Mercado, Daniel Arijon y Joseph V. Mascelli.
+        Diseño pedagógico para 180 minutos de inmersión en el lenguaje visual del cine.
+      </p>
+      <p class="footer-text" style="margin-top: 30px; color: var(--yellow);">
+        VER PARA CONTAR
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
